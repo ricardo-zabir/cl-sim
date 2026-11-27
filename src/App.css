@@ -2820,6 +2820,59 @@
   }
 }
 
+/* Torneo Clausura — celeste argentino */
+.theme-clausura {
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --bg-deep: #0b1524;
+  --bg-card: #132338;
+  --bg-card-hover: #1a2f4a;
+  --gold: #74c0fc;
+  --gold-dim: #4dabf7;
+  --gold-hover-bright: #a5d8ff;
+  --border: color-mix(in srgb, #2c4a6e 85%, transparent);
+  --text: #f0f6fc;
+  --text-muted: #9db0c7;
+  --accent-green: #74c0fc;
+  --input-bg: #0e1a2c;
+  --sortear-fg: #0b1524;
+  --bg-glow-a: color-mix(in srgb, #74c0fc 14%, transparent);
+  --bg-glow-b: color-mix(in srgb, #ffffff 6%, transparent);
+  --gradient-base-start: #0b1524;
+  --gradient-base-end: #07101c;
+  --support-donation-end: rgba(11, 21, 36, 0.55);
+  --pill-bg: rgba(0, 0, 0, 0.22);
+  --support-footer-bg: rgba(0, 0, 0, 0.24);
+  --support-footer-text: #b4c4d8;
+  --support-footer-btn-text: #f0f6fc;
+  --support-footer-btn-bg: rgba(255, 255, 255, 0.07);
+  --support-footer-btn-border: rgba(255, 255, 255, 0.12);
+  --support-block-border: rgba(255, 255, 255, 0.06);
+  --support-block-feedback-bg: rgba(255, 255, 255, 0.03);
+  --champion-bg-end: rgba(0, 0, 0, 0.2);
+  --support-footer-btn-hover-bg: rgba(255, 255, 255, 0.14);
+  --support-footer-btn-hover-border: rgba(255, 255, 255, 0.25);
+  --input-border: rgba(255, 255, 255, 0.12);
+  --card-hover-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.theme-clausura .app-title {
+  color: var(--gold);
+}
+
+.theme-clausura .app-back-home:hover {
+  color: var(--gold-hover-bright);
+}
+
+.theme-clausura .support-footer__btn:hover {
+  background: var(--support-footer-btn-hover-bg);
+  border-color: var(--support-footer-btn-hover-border);
+}
+
+.theme-clausura .bracket__round,
+.theme-clausura .chave-slot:not(.chave-slot--empty):hover {
+  border-color: color-mix(in srgb, var(--gold) 40%, var(--border));
+}
+
 /* Brasileirão Série A — Emerald Night */
 .theme-brasileirao {
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);

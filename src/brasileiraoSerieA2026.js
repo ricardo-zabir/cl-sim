@@ -55,7 +55,7 @@ export const TOTAL_RODADAS_BRA = 38;
 /**
  * Confrontos: id estável `bra-r{rodada}-{i}`.
  * Placares oficiais travados em PLACARES_OFICIAIS_BRA;
- * Chapecoense x Vasco (rodada 21) ainda pendente.
+ * Oficiais até a rodada 36 + 2 jogos da 37 (atualizado em 26/11/2026).
  */
 export const JOGOS_BRA = [
   // ——— Rodada 1 ———
@@ -710,6 +710,7 @@ export const PLACARES_OFICIAIS_BRA = {
   "bra-r21-6": { casa: 3, fora: 2 },
   "bra-r21-7": { casa: 1, fora: 2 },
   "bra-r21-8": { casa: 1, fora: 0 },
+  "bra-r21-9": { casa: 0, fora: 2 }, // Chapecoense 0 x 2 Vasco (jogo atrasado, 14/11)
   // Rodada 22
   "bra-r22-0": { casa: 2, fora: 1 },
   "bra-r22-1": { casa: 2, fora: 2 },
@@ -853,6 +854,34 @@ export const PLACARES_OFICIAIS_BRA = {
   "bra-r34-7": { casa: 6, fora: 1 },
   "bra-r34-8": { casa: 3, fora: 2 },
   "bra-r34-9": { casa: 0, fora: 3 },
+
+  // Rodada 35
+  "bra-r35-0": { casa: 0, fora: 0 },
+  "bra-r35-1": { casa: 0, fora: 0 },
+  "bra-r35-2": { casa: 0, fora: 1 },
+  "bra-r35-3": { casa: 2, fora: 0 },
+  "bra-r35-4": { casa: 2, fora: 1 },
+  "bra-r35-5": { casa: 2, fora: 1 },
+  "bra-r35-6": { casa: 4, fora: 0 },
+  "bra-r35-7": { casa: 2, fora: 1 },
+  "bra-r35-8": { casa: 2, fora: 1 },
+  "bra-r35-9": { casa: 0, fora: 1 },
+
+  // Rodada 36
+  "bra-r36-0": { casa: 1, fora: 1 },
+  "bra-r36-1": { casa: 1, fora: 1 },
+  "bra-r36-2": { casa: 0, fora: 1 },
+  "bra-r36-3": { casa: 1, fora: 2 },
+  "bra-r36-4": { casa: 4, fora: 2 },
+  "bra-r36-5": { casa: 1, fora: 0 },
+  "bra-r36-6": { casa: 1, fora: 0 },
+  "bra-r36-7": { casa: 2, fora: 5 },
+  "bra-r36-8": { casa: 0, fora: 2 },
+  "bra-r36-9": { casa: 1, fora: 1 },
+
+  // Rodada 37 (parcial: demais jogos ainda não disputados)
+  "bra-r37-0": { casa: 3, fora: 0 },
+  "bra-r37-1": { casa: 3, fora: 1 },
 };
 
 export function placarBraEhOficial(id) {

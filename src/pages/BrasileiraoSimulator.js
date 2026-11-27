@@ -64,7 +64,7 @@ export default function BrasileiraoSimulator() {
   const [placares, setPlacares] = useState(() => ({
     ...PLACARES_OFICIAIS_BRA,
   }));
-  const [rodada, setRodada] = useState(21);
+  const [rodada, setRodada] = useState(37);
   const [pixCopiado, setPixCopiado] = useState(false);
   const scrollYAoEditarRef = useRef(null);
 

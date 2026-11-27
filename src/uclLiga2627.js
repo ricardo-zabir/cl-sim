@@ -249,7 +249,7 @@ export const JOGOS_UCL_LIGA = [
   { id: "ucl-md8-17", rodada: 8, casa: "Slovan Bratislava", fora: "Inter" },
 ];
 
-/** Placares oficiais das rodadas 1–4. */
+/** Placares oficiais das rodadas 1–5. */
 export const PLACARES_OFICIAIS_UCL_LIGA = {
   // Rodada 1
   "ucl-md1-0": { casa: 1, fora: 0 },
@@ -330,6 +330,26 @@ export const PLACARES_OFICIAIS_UCL_LIGA = {
   "ucl-md4-15": { casa: 1, fora: 9 }, // Lens 1-9 Como
   "ucl-md4-16": { casa: 1, fora: 2 }, // Slavia Praha 1-2 Arsenal
   "ucl-md4-17": { casa: 4, fora: 1 }, // Viking 4-1 Sabah
+
+  // Rodada 5
+  "ucl-md5-0": { casa: 1, fora: 0 }, // Bodø/Glimt 1-0 LASK
+  "ucl-md5-1": { casa: 1, fora: 0 }, // Galatasaray 1-0 Aston Villa
+  "ucl-md5-2": { casa: 1, fora: 1 }, // Arsenal 1-1 Dortmund
+  "ucl-md5-3": { casa: 1, fora: 0 }, // Como 1-0 AEK Athens
+  "ucl-md5-4": { casa: 0, fora: 1 }, // Feyenoord 0-1 Porto
+  "ucl-md5-5": { casa: 2, fora: 2 }, // Man City 2-2 Napoli
+  "ucl-md5-6": { casa: 3, fora: 1 }, // RB Leipzig 3-1 Lens
+  "ucl-md5-7": { casa: 5, fora: 1 }, // Real Madrid 5-1 PSV
+  "ucl-md5-8": { casa: 0, fora: 2 }, // Slovan Bratislava 0-2 Betis
+  "ucl-md5-9": { casa: 1, fora: 4 }, // Sabah 1-4 Barcelona
+  "ucl-md5-10": { casa: 0, fora: 1 }, // Slavia Praha 0-1 Villarreal
+  "ucl-md5-11": { casa: 2, fora: 0 }, // Atl. Madrid 2-0 Viking
+  "ucl-md5-12": { casa: 0, fora: 3 }, // Club Brugge 0-3 Liverpool
+  "ucl-md5-13": { casa: 2, fora: 0 }, // Inter 2-0 Stuttgart
+  "ucl-md5-14": { casa: 0, fora: 1 }, // Shakhtar Donetsk 0-1 Fenerbahçe
+  "ucl-md5-15": { casa: 2, fora: 1 }, // Lille 2-1 Bayern
+  "ucl-md5-16": { casa: 2, fora: 2 }, // PSG 2-2 Roma
+  "ucl-md5-17": { casa: 2, fora: 2 }, // Sporting 2-2 Man United
 };
 
 export function placarUclLigaEhOficial(id) {

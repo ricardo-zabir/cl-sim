@@ -1,7 +1,8 @@
 /**
- * Placares oficiais oitavas/quartas/semis Sul-Americana 2026.
+ * Placares oficiais oitavas/quartas/semis/final Sul-Americana 2026.
  * Chaves: `${tieId}-ida` / `-volta` (casa/fora = mandante/visitante) e `-pen` ({ a, b } = sideA/sideB).
- * Final (21/11, Barranquilla): Atlético-MG × Boca Juniors — ainda não jogada.
+ * Final (21/11, Barranquilla): Boca Juniors 2 x 0 Atlético-MG — Boca campeão.
+ * Final é jogo único: `sula-f-0` → { a, b } = sideA (Boca) / sideB (Atlético-MG).
  */
 export const PLACARES_OFICIAIS_SULA = {
   // Oitavas
@@ -39,6 +40,9 @@ export const PLACARES_OFICIAIS_SULA = {
   "sula-sf-0-volta": { casa: 1, fora: 3 }, // Vasco 1 x 3 Boca Juniors
   "sula-sf-1-ida": { casa: 3, fora: 0 }, // Atlético-MG 3 x 0 Torque
   "sula-sf-1-volta": { casa: 2, fora: 0 }, // Torque 2 x 0 Atlético-MG
+
+  // Final
+  "sula-f-0": { a: 2, b: 0 }, // Boca Juniors 2 x 0 Atlético-MG
 };
 
 export function placarSulaEhOficial(id) {
