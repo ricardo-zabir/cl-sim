@@ -1,0 +1,57 @@
+name: Fix
+description: Algo quebrado ou errado no app
+title: "[Fix] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Interface (páginas, CSS, Home)
+        - Dados (placares, calendários, chaveamentos, escudos)
+        - Ambos
+    validations:
+      required: true
+  - type: dropdown
+    id: competicao
+    attributes:
+      label: Competição
+      multiple: true
+      options:
+        - Geral / Home
+        - Brasileirão
+        - Libertadores
+        - Sul-Americana
+        - Copa do Brasil
+        - Clausura
+        - Champions League
+        - Europa League
+        - Copa do Mundo 2026
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que acontece
+      description: O comportamento errado. Onde aparece (página, mobile/desktop)?
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que deveria acontecer
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abrir /...
+        2. ...
+  - type: textarea
+    id: referencias
+    attributes:
+      label: Referências
+      description: Prints, links (opcional).

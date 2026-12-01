@@ -1,0 +1,42 @@
+name: Dados
+description: Atualizar placares, calendário, chaveamento ou escudos
+title: "[Dados] "
+labels: ["dados"]
+body:
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options:
+        - Atualizar placares oficiais
+        - Escudos / logos
+        - Calendário ou chaveamento novo
+        - Corrigir dado errado
+    validations:
+      required: true
+  - type: dropdown
+    id: competicao
+    attributes:
+      label: Competição
+      multiple: true
+      options:
+        - Brasileirão
+        - Libertadores
+        - Sul-Americana
+        - Copa do Brasil
+        - Clausura
+        - Champions League
+        - Europa League
+        - Copa do Mundo 2026
+    validations:
+      required: true
+  - type: textarea
+    id: escopo
+    attributes:
+      label: Escopo
+      description: Quais rodadas/fases/clubes. Deixe vazio para "tudo que já foi jogado".
+  - type: textarea
+    id: referencias
+    attributes:
+      label: Fontes
+      description: Links de fonte oficial, se já tiver (opcional).

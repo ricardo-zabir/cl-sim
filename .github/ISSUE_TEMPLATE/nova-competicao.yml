@@ -1,0 +1,65 @@
+name: Nova competição
+description: Adicionar uma competição nova ao SimFut (dados, chave/tabela, tema, página, escudos)
+title: "[Nova competição] "
+labels: ["nova-competicao"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O `/start-task` usa a skill `nova-competicao`: primeiro monta uma **ficha** (formato, arquétipo, paleta, clubes) para você aprovar, depois implementa.
+        Preencha o que souber — o resto é pesquisado.
+  - type: input
+    id: nome
+    attributes:
+      label: Competição
+      description: Nome oficial e temporada/edição.
+      placeholder: "Ex.: Copa do Brasil 2027, Premier League 26/27"
+    validations:
+      required: true
+  - type: dropdown
+    id: regiao
+    attributes:
+      label: Região
+      options:
+        - Brasil
+        - Argentina
+        - América do Sul
+        - Europa
+        - Mundo
+        - Outra
+    validations:
+      required: true
+  - type: dropdown
+    id: formato
+    attributes:
+      label: Formato (se souber)
+      options:
+        - Não sei / pesquisar
+        - Liga (tabela + rodadas)
+        - Fase de liga + mata-mata
+        - Grupos + mata-mata
+        - Mata-mata ida/volta
+        - Mata-mata jogo único
+        - Outro (descrever abaixo)
+    validations:
+      required: true
+  - type: dropdown
+    id: escopo
+    attributes:
+      label: O que entra agora
+      options:
+        - Tudo (competição inteira, com o que já foi jogado travado)
+        - Só a fase atual em diante
+        - Só a estrutura (sem placares oficiais)
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Fontes oficiais
+      description: Regulamento, site da liga/confederação, tabela (opcional, mas ajuda).
+  - type: textarea
+    id: detalhes
+    attributes:
+      label: Detalhes / preferências
+      description: Regras que você já conhece, cores, frase do card, o que deixar de fora.
