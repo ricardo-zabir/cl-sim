@@ -43,7 +43,7 @@ Copie o padrão do arquétipo, não invente um novo:
 1. **Tema** em `src/App.css`, com comentário de cabeçalho como os outros (`/* Torneo Clausura — celeste argentino */`): copie o bloco `.theme-*` do arquétipo **inteiro** (todas as variáveis: `--bg-deep`, `--bg-card`, `--gold`, `--gold-dim`, `--gold-hover-bright`, `--border`, `--text`, `--text-muted`, `--accent-*`, `--input-bg`, `--gradient-base-*`, `--support-*`…) e troque pela paleta da ficha. Acrescente os overrides que a referência tem (`.app-title`, `.app-back-home:hover`, `.support-footer__btn:hover`, slots da chave / linhas de zona da tabela).
 2. **Página** `src/pages/<Sufixo>Simulator.js`: parta da página do arquétipo. Troque imports de dados/escudos, título, `className="app-root theme-<slug>"`, rótulos das fases. Mantenha: inputs oficiais `readOnly` + `title="Placar oficial"`, placeholder de escudo, `useDeferredValue` + restore de `scrollY` (liga), footer de apoio.
 3. **Rota** em `src/App.js`.
-4. **Card** em `COMPETICOES` (`src/pages/Home.js`): `id`, `to`, `logo`, `title`, `meta` da ficha. Sem `to` = "em breve" (use se a página ainda não estiver pronta).
+4. **Card** em `COMPETICOES` (`src/homeCompeticoes.js`): `id`, `to`, `logo`, `title`, `meta`, `regiao` (slug de `REGIOES`; região nova → acrescente lá) e `temporada` (`"2026"` / `"26/27"`) da ficha. Sem `to` = "em breve" (use se a página ainda não estiver pronta).
 5. Copy nativa da competição (ex.: "La Gloria Eterna", "Playoffs argentinos"); nada de slogan genérico nem clichês de UI gerada (ver `CLAUDE.md`).
 
 ## Fase 5 — Logo e escudos
