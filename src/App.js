@@ -11,10 +11,12 @@ import BrasileiraoSimulator from "./pages/BrasileiraoSimulator";
 import ClausuraSimulator from "./pages/ClausuraSimulator";
 import EuropaLeagueSimulator from "./pages/EuropaLeagueSimulator";
 import WorldCup2026Simulator from "./pages/WorldCup2026Simulator";
+import ScrollToTop from "./components/ScrollToTop";
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/copa-libertadores" element={<CopaLibertadoresSimulator />} />
