@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
+import logoCopaBrasil from "../assets/CopaDoBrasil.png";
 import Escudo from "../components/Escudo";
 import { idPorNome } from "../data/times/adaptadorNomes";
 import {
@@ -317,6 +318,7 @@ export default function CopaDoBrasilSimulator() {
         <Link className="app-back-home" to="/">
           ← Competições
         </Link>
+        <img className="app-header__logo" src={logoCopaBrasil} alt="" />
         <h1 className="app-title">Simulador Copa do Brasil</h1>
       </header>
 

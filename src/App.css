@@ -1,112 +1,98 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&display=swap");
 
-/* Hub (home) — claro, logos das competições em destaque */
+/* Base comum (Home + simuladores): clara e neutra. A cor da competição só entra como acento. */
 :root {
   --font: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --radius: 12px;
   --radius-sm: 8px;
-  --shadow: 0 6px 24px rgba(15, 61, 40, 0.07);
-  --bg-deep: #f5faf7;
+  --page-pad: clamp(1rem, 4vw, 2.5rem);
+
+  --bg-page: #f3f4f6;
   --bg-card: #ffffff;
-  --bg-card-hover: #eef6f1;
-  --gold: #0f7a3d;
-  --gold-dim: #0b5c2e;
-  --gold-hover-bright: #1fa85b;
-  --border: rgba(15, 122, 61, 0.12);
-  --text: #1a2e22;
-  --text-muted: #5a6b62;
-  --accent-green: #0d6b36;
-  --qualify: rgba(34, 197, 94, 0.14);
-  --qualify-border: rgba(22, 163, 74, 0.35);
+  --bg-subtle: #f8f9fa;
+  --border: #e2e5e9;
+  --border-strong: #c4cad1;
+  --text: #15191e;
+  --text-muted: #5b6470;
   --input-bg: #ffffff;
-  --sortear-fg: #0f291c;
-  --bg-glow-a: color-mix(in srgb, #0f7a3d 8%, transparent);
-  --bg-glow-b: color-mix(in srgb, #f2c94c 14%, transparent);
-  --gradient-base-start: #fafdfb;
-  --gradient-base-end: #e8f2ec;
-  --support-donation-end: color-mix(in srgb, #e8f2ec 85%, #0f7a3d 10%);
-  --pill-bg: rgba(15, 122, 61, 0.07);
-  --support-footer-bg: rgba(255, 255, 255, 0.95);
-  --support-footer-text: #4a5c54;
-  --support-footer-btn-text: #1a2e22;
-  --support-footer-btn-bg: rgba(15, 122, 61, 0.07);
-  --support-footer-btn-border: rgba(15, 122, 61, 0.14);
-  --support-block-border: rgba(15, 122, 61, 0.1);
-  --support-block-feedback-bg: #f0f7f3;
-  --champion-bg-end: rgba(15, 122, 61, 0.08);
-  --support-footer-btn-hover-bg: rgba(31, 168, 91, 0.12);
-  --support-footer-btn-hover-border: rgba(15, 122, 61, 0.22);
-  --input-border: rgba(15, 46, 30, 0.14);
-  --card-hover-shadow: 0 14px 36px rgba(15, 90, 55, 0.11);
+  --input-border: #7d8590;
+  --input-oficial-bg: #eceff3;
+  --erro: #b91c1c;
+  /* única sombra: só para elementos flutuantes (tooltip) */
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+  /* Zonas de tabela: iguais em todas as ligas (faixa fina + número da posição) */
+  --zona-1: #15803d; /* classificação direta: Libertadores, oitavas UCL, classificados do grupo */
+  --zona-2: #1d4ed8; /* repescagem: Pré-Libertadores, playoff UCL, melhores terceiros */
+  --zona-3: #b45309; /* Sul-Americana */
+  --zona-4: #b91c1c; /* rebaixamento / eliminado */
+
+  /*
+   * Identidade (cada .theme-* redefine só estes três).
+   * --comp-primary: só como preenchimento (com --comp-on-primary) ou sobre a faixa --comp-secondary.
+   * --comp-secondary: sempre escura (texto branco por cima, AA); usada como texto/borda de acento no claro.
+   * Padrão = marca SimFut (Home).
+   */
+  --comp-primary: #c6f36b;
+  --comp-secondary: #0d1117;
+  --comp-on-primary: #0d1117;
+  --on-secondary: #ffffff;
 }
 
+/* Libertadores — dourado da Glória Eterna sobre azul-marinho */
 .theme-libertadores {
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-  --bg-deep: #0a1628;
-  --bg-card: #111f36;
-  --bg-card-hover: #152a45;
-  --gold: #d4af37;
-  --gold-dim: #9a7b2c;
-  --gold-hover-bright: #e8c84a;
-  --border: color-mix(in srgb, var(--gold) 22%, transparent);
-  --text: #e8edf4;
-  --text-muted: #8b9bb4;
-  --accent-green: #1a4d3a;
-  --input-bg: #0d1a2e;
-  --sortear-fg: #0a1628;
-  --bg-glow-a: color-mix(in srgb, var(--gold) 8%, transparent);
-  --bg-glow-b: color-mix(in srgb, #1a4d3a 15%, transparent);
-  --gradient-base-start: #0a1628;
-  --gradient-base-end: #071018;
-  --support-donation-end: rgba(11, 20, 36, 0.55);
-  --pill-bg: rgba(0, 0, 0, 0.2);
-  --support-footer-bg: rgba(0, 0, 0, 0.22);
-  --support-footer-text: #c4d0e2;
-  --support-footer-btn-text: #f2f6fb;
-  --support-footer-btn-bg: rgba(255, 255, 255, 0.08);
-  --support-footer-btn-border: rgba(255, 255, 255, 0.12);
-  --support-block-border: rgba(255, 255, 255, 0.06);
-  --support-block-feedback-bg: rgba(255, 255, 255, 0.03);
-  --champion-bg-end: rgba(0, 0, 0, 0.2);
-  --support-footer-btn-hover-bg: rgba(255, 255, 255, 0.14);
-  --support-footer-btn-hover-border: rgba(255, 255, 255, 0.25);
-  --input-border: rgba(255, 255, 255, 0.12);
-  --card-hover-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  --comp-primary: #d4af37;
+  --comp-secondary: #0b1f3a;
+  --comp-on-primary: #15191e;
 }
 
-/* Sul-Americana — limão / azul-preto */
+/* Sul-Americana — limão sobre grafite */
 .theme-sul-americana {
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --bg-deep: #101418;
-  --bg-card: #1b2127;
-  --bg-card-hover: #232a31;
-  --gold: #d9f000;
-  --gold-dim: #a8c900;
-  --gold-hover-bright: #e8ff3a;
-  --border: color-mix(in srgb, #343c43 85%, transparent);
-  --text: #f5f7f8;
-  --text-muted: #aeb7bf;
-  --accent-green: #a8c900;
-  --input-bg: #14191e;
-  --sortear-fg: #101418;
-  --bg-glow-a: color-mix(in srgb, #d9f000 12%, transparent);
-  --bg-glow-b: color-mix(in srgb, #a8c900 10%, transparent);
-  --gradient-base-start: #101418;
-  --gradient-base-end: #0c0f12;
-  --support-donation-end: rgba(27, 33, 39, 0.65);
-  --pill-bg: rgba(27, 33, 39, 0.7);
-  --support-footer-bg: rgba(27, 33, 39, 0.85);
-  --support-footer-text: #aeb7bf;
-  --support-footer-btn-text: #f5f7f8;
-  --support-footer-btn-bg: rgba(255, 255, 255, 0.06);
-  --support-footer-btn-border: color-mix(in srgb, #343c43 90%, transparent);
-  --support-block-border: color-mix(in srgb, #343c43 80%, transparent);
-  --support-block-feedback-bg: rgba(27, 33, 39, 0.55);
-  --champion-bg-end: color-mix(in srgb, #d9f000 14%, #1b2127);
-  --support-footer-btn-hover-bg: color-mix(in srgb, #d9f000 18%, transparent);
-  --support-footer-btn-hover-border: color-mix(in srgb, #d9f000 55%, transparent);
-  --input-border: color-mix(in srgb, #343c43 90%, transparent);
-  --card-hover-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+  --comp-primary: #d9f000;
+  --comp-secondary: #12171c;
+  --comp-on-primary: #12171c;
+}
+
+/* Copa do Brasil — dourado sobre verde */
+.theme-copa-brasil {
+  --comp-primary: #d9b84f;
+  --comp-secondary: #0f5c36;
+  --comp-on-primary: #15191e;
+}
+
+/* Brasileirão — amarelo sobre petróleo */
+.theme-brasileirao {
+  --comp-primary: #f5d547;
+  --comp-secondary: #0e4d45;
+  --comp-on-primary: #15191e;
+}
+
+/* Torneo Clausura — celeste sobre azul */
+.theme-clausura {
+  --comp-primary: #74c0fc;
+  --comp-secondary: #0b2a4a;
+  --comp-on-primary: #0b1524;
+}
+
+/* Champions League — azul UCL sobre azul-noite */
+.theme-champions-league {
+  --comp-primary: #2f5bff;
+  --comp-secondary: #0a1f44;
+  --comp-on-primary: #ffffff;
+}
+
+/* Europa League — laranja sobre preto (texto escuro no laranja: branco não passa AA) */
+.theme-europa-league {
+  --comp-primary: #ff5a00;
+  --comp-secondary: #111111;
+  --comp-on-primary: #111111;
+}
+
+/* Copa do Mundo 2026 */
+.theme-world-cup-2026 {
+  --comp-primary: #1d6fe0;
+  --comp-secondary: #0b1f3b;
+  --comp-on-primary: #ffffff;
 }
 
 /* ——— Chaveamento visual (Sul-Americana / Libertadores) ——— */
@@ -164,7 +150,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--comp-secondary);
   text-align: center;
 }
 
@@ -200,7 +186,7 @@
   top: calc(25% - 1px);
   bottom: calc(25% - 1px);
   width: 2px;
-  background: color-mix(in srgb, var(--gold-dim) 70%, var(--border));
+  background: var(--border-strong);
   pointer-events: none;
   z-index: 0;
 }
@@ -212,7 +198,7 @@
   top: 50%;
   width: clamp(1.1rem, 2.2vw, 2.75rem);
   height: 2px;
-  background: color-mix(in srgb, var(--gold-dim) 70%, var(--border));
+  background: var(--border-strong);
   pointer-events: none;
   z-index: 0;
 }
@@ -240,7 +226,6 @@
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   z-index: 2;
 }
 
@@ -254,7 +239,7 @@
   box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  background: color-mix(in srgb, var(--bg-card) 70%, transparent);
+  background: var(--bg-subtle);
   border-style: dashed;
 }
 
@@ -265,10 +250,7 @@
 }
 
 .chave-slot--final {
-  border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
-  box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.4),
-    0 0 0 1px color-mix(in srgb, var(--gold) 25%, transparent);
+  border-color: var(--comp-secondary);
 }
 
 .chave-row {
@@ -277,7 +259,7 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.38rem 0.45rem;
-  background: color-mix(in srgb, var(--bg-deep) 35%, var(--bg-card));
+  background: var(--bg-card);
 }
 
 .chave-row + .chave-row {
@@ -285,16 +267,16 @@
 }
 
 .chave-row--winner {
-  background: color-mix(in srgb, var(--gold) 14%, var(--bg-card));
+  background: var(--bg-subtle);
 }
 
 .chave-row--winner .chave-row__name {
-  color: var(--gold);
+  color: var(--comp-secondary);
   font-weight: 700;
 }
 
 .chave-row--winner-name {
-  color: var(--gold);
+  color: var(--comp-secondary);
   font-weight: 700;
 }
 
@@ -324,18 +306,18 @@
 .chave-tabjogo__bg--a {
   grid-column: 1 / -1;
   grid-row: 1;
-  background: color-mix(in srgb, var(--bg-deep) 35%, var(--bg-card));
+  background: var(--bg-card);
 }
 
 .chave-tabjogo__bg--b {
   grid-column: 1 / -1;
   grid-row: 2;
-  background: color-mix(in srgb, var(--bg-deep) 35%, var(--bg-card));
-  box-shadow: inset 0 1px 0 var(--border);
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
 }
 
 .chave-tabjogo__bg--winner {
-  background: color-mix(in srgb, var(--gold) 14%, var(--bg-card));
+  background: var(--bg-subtle);
 }
 
 .chave-slot--tabjogo > :not(.chave-tabjogo__bg) {
@@ -410,8 +392,7 @@
 
 .chave-row__scores--pen .chave-score--pen {
   margin-left: 4px;
-  border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
-  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--gold) 55%, transparent);
+  border-style: dashed;
 }
 
 .chave-score {
@@ -441,7 +422,7 @@
 }
 
 .chave-score:focus {
-  outline: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  outline: 2px solid var(--comp-secondary);
   outline-offset: 1px;
 }
 
@@ -449,14 +430,13 @@
 .chave-score[readonly] {
   opacity: 0.95;
   cursor: default;
-  color: var(--gold);
-  border-color: color-mix(in srgb, var(--gold) 35%, var(--border));
-  background: color-mix(in srgb, var(--gold) 8%, var(--input-bg));
+  color: var(--text);
+  border-color: transparent;
+  background: var(--input-oficial-bg);
 }
 
 .chave-score--pen {
   width: 1.7rem;
-  color: var(--gold);
 }
 
 .chave-campeao {
@@ -465,13 +445,9 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.75rem 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--border));
+  border-top: 3px solid var(--comp-primary);
   border-radius: 10px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--gold) 16%, var(--bg-card)) 0%,
-    var(--bg-card) 100%
-  );
+  background: var(--comp-secondary);
 }
 
 .chave-campeao__label {
@@ -479,7 +455,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--on-secondary);
 }
 
 .chave-campeao__name {
@@ -488,7 +464,7 @@
   gap: 0.45rem;
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--text);
+  color: var(--on-secondary);
 }
 
 .chave-campeao__name .chave-escudo {
@@ -515,113 +491,94 @@
   }
 }
 
-/* Copa do Brasil — #0F7A3D · texto branco · hover #1FA85B · brilho #F2C94C */
-/* Copa do Brasil — Dark Forest & Gold */
-.theme-copa-brasil {
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-  --copa-glow: #d9b84f;
-  --copa-hover: #235b40;
-  --bg-deep: #081b15;
-  --bg-card: #102b22;
-  --bg-card-hover: #173b2e;
-  --gold: #d9b84f;
-  --gold-dim: #a68c38;
-  --gold-hover-bright: #f0cf67;
-  --border: color-mix(in srgb, #28483a 85%, transparent);
-  --text: #f2f5ef;
-  --text-muted: #9aafa5;
-  --accent-green: #235b40;
-  --input-bg: #0c241b;
-  --sortear-fg: #081b15;
-  --bg-glow-a: color-mix(in srgb, #d9b84f 12%, transparent);
-  --bg-glow-b: color-mix(in srgb, #235b40 14%, transparent);
-  --gradient-base-start: #081b15;
-  --gradient-base-end: #04100c;
-  --support-donation-end: color-mix(in srgb, #102b22 70%, #081b15);
-  --pill-bg: color-mix(in srgb, #235b40 28%, transparent);
-  --support-footer-bg: color-mix(in srgb, #102b22 88%, #000000);
-  --support-footer-text: #9aafa5;
-  --support-footer-btn-text: #f2f5ef;
-  --support-footer-btn-bg: color-mix(in srgb, #ffffff 6%, transparent);
-  --support-footer-btn-border: color-mix(in srgb, #28483a 90%, transparent);
-  --support-block-border: color-mix(in srgb, #28483a 80%, transparent);
-  --support-block-feedback-bg: color-mix(in srgb, #102b22 70%, transparent);
-  --champion-bg-end: color-mix(in srgb, #d9b84f 14%, #102b22);
-  --support-footer-btn-hover-bg: color-mix(in srgb, #d9b84f 18%, transparent);
-  --support-footer-btn-hover-border: color-mix(in srgb, #d9b84f 55%, transparent);
-  --input-border: color-mix(in srgb, #28483a 90%, transparent);
-  --card-hover-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
-}
-
-/* Champions League — fundo #050B1A · cards #0A1F44 · borda #1B3C8C · botões #1B3C8C / hover #2F5BFF */
-.theme-champions-league {
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --ucl-btn: #1b3c8c;
-  --ucl-btn-hover: #2f5bff;
-  --ucl-card-border: #1b3c8c;
-  --bg-deep: #050b1a;
-  --bg-card: #0a1f44;
-  --bg-card-hover: #0f2a5c;
-  --gold: #6b9fff;
-  --gold-dim: #4a7ae8;
-  --gold-hover-bright: #2f5bff;
-  --border: rgba(27, 60, 140, 0.55);
-  --text: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.72);
-  --accent-green: #1b3c8c;
-  --input-bg: #050b1a;
-  --sortear-fg: #ffffff;
-  --bg-glow-a: color-mix(in srgb, #1b3c8c 22%, transparent);
-  --bg-glow-b: color-mix(in srgb, #2f5bff 12%, transparent);
-  --gradient-base-start: #050b1a;
-  --gradient-base-end: #071228;
-  --support-donation-end: color-mix(in srgb, #0a1f44 65%, #000000);
-  --pill-bg: rgba(27, 60, 140, 0.25);
-  --support-footer-bg: rgba(10, 31, 68, 0.92);
-  --support-footer-text: rgba(255, 255, 255, 0.82);
-  --support-footer-btn-text: #ffffff;
-  --support-footer-btn-bg: #1b3c8c;
-  --support-footer-btn-border: rgba(47, 91, 255, 0.45);
-  --support-block-border: rgba(27, 60, 140, 0.65);
-  --support-block-feedback-bg: rgba(5, 11, 26, 0.55);
-  --champion-bg-end: rgba(27, 60, 140, 0.35);
-  --support-footer-btn-hover-bg: #2f5bff;
-  --support-footer-btn-hover-border: rgba(255, 255, 255, 0.35);
-  --input-border: rgba(27, 60, 140, 0.85);
-  --card-hover-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-}
-
 .app-root {
   min-height: 100vh;
   font-family: var(--font);
   color: var(--text);
-  background:
-    radial-gradient(ellipse 120% 80% at 50% -20%, var(--bg-glow-a), transparent 50%),
-    radial-gradient(ellipse 80% 50% at 100% 50%, var(--bg-glow-b), transparent 45%),
-    linear-gradient(180deg, var(--gradient-base-start) 0%, var(--gradient-base-end) 100%);
-  padding: clamp(1rem, 4vw, 2.5rem);
+  background: var(--bg-page);
+  padding: var(--page-pad);
   padding-bottom: 3rem;
 }
 
-.app-header {
-  display: flex;
-  flex-direction: column;
+/* Cabeçalho: faixa baixa na cor secundária da competição (voltar + logo + título; abas e texto abaixo) */
+.app-root > .app-header {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
   align-items: center;
-  text-align: center;
-  margin-bottom: 2.5rem;
-  max-width: 42rem;
-  margin-left: auto;
-  margin-right: auto;
+  gap: 0.75rem 1rem;
+  margin: calc(-1 * var(--page-pad)) calc(-1 * var(--page-pad)) 1.5rem;
+  padding: 0.75rem var(--page-pad);
+  background: var(--comp-secondary);
+  color: var(--on-secondary);
+  text-align: left;
+}
+
+.app-header > .app-back-home {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.app-header__logo {
+  grid-column: 2;
+  grid-row: 1;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  box-sizing: border-box;
+  object-fit: contain;
+  /* logos têm tinta escura: ficam numa base branca dentro da faixa */
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+}
+
+.app-header > .app-title {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.app-header:not(:has(.app-header__logo)) > .app-title {
+  grid-column: 2 / -1;
+}
+
+.app-header > .phase-tabs {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.app-header > .app-subtitle {
+  grid-column: 1 / -1;
+  max-width: 48rem;
+}
+
+@media (max-width: 640px) {
+  .app-header > .app-back-home {
+    grid-column: 1 / -1;
+  }
+
+  .app-header__logo {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .app-header > .app-title,
+  .app-header:not(:has(.app-header__logo)) > .app-title {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+
+  .app-header:not(:has(.app-header__logo)) > .app-title {
+    grid-column: 1 / -1;
+  }
 }
 
 .phase-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.35rem;
-  margin-bottom: 1.25rem;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--on-secondary) 10%, transparent);
 }
 
 .phase-tabs__btn {
@@ -630,24 +587,36 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: color-mix(in srgb, var(--on-secondary) 82%, var(--comp-secondary));
   background: transparent;
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 999px;
   cursor: pointer;
-  transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+@media (max-width: 640px) {
+  .phase-tabs__btn {
+    padding: 0.5rem 0.65rem;
+    letter-spacing: 0.06em;
+  }
 }
 
 .phase-tabs__btn:hover:not(:disabled) {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.06);
+  color: var(--on-secondary);
+  background: color-mix(in srgb, var(--on-secondary) 12%, transparent);
 }
 
 .phase-tabs__btn:disabled {
-  opacity: 0.35;
+  opacity: 0.45;
   cursor: not-allowed;
   pointer-events: none;
+}
+
+.phase-tabs__btn:focus-visible {
+  outline: 2px solid var(--on-secondary);
+  outline-offset: 2px;
 }
 
 .phase-tabs__tip {
@@ -670,7 +639,7 @@
   max-width: 15rem;
   padding: 0.45rem 0.65rem;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--bg-deep) 88%, #000000);
+  background: var(--bg-card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   color: var(--text);
@@ -693,42 +662,23 @@
   transform: translateX(-50%) translateY(0);
 }
 
-.phase-tabs__btn--active {
-  color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent);
-}
-
-.app-badge {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-  border: 1px solid var(--border);
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  margin-bottom: 0.75rem;
-  background: color-mix(in srgb, var(--gold) 6%, transparent);
+.phase-tabs__btn--active,
+.phase-tabs__btn--active:hover:not(:disabled) {
+  color: var(--comp-on-primary);
+  background: var(--comp-primary);
 }
 
 .app-title {
   font-size: clamp(1.5rem, 4vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  margin: 0 0 0.5rem;
-  background: linear-gradient(135deg, #fff 0%, #c9d4e4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--text);
 }
 
-.home-page .app-title {
-  background: linear-gradient(135deg, #0a3d1f 0%, #0f7a3d 42%, #1fa85b 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.app-header .app-title {
+  color: var(--on-secondary);
 }
 
 .app-subtitle {
@@ -738,66 +688,48 @@
   line-height: 1.5;
 }
 
+.app-header .app-subtitle {
+  color: color-mix(in srgb, var(--on-secondary) 82%, var(--comp-secondary));
+}
+
+.app-subtitle__badge {
+  font-weight: 600;
+  color: var(--on-secondary);
+}
+
 .app-back-home {
   display: inline-block;
-  margin: 0 auto 1rem;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: color-mix(in srgb, var(--on-secondary) 82%, var(--comp-secondary));
   text-decoration: none;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--on-secondary) 30%, transparent);
   padding: 0.4rem 0.85rem;
   border-radius: 999px;
-  background: var(--pill-bg);
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
 .app-back-home:hover {
-  color: var(--gold);
-  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
-  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  color: var(--on-secondary);
+  border-color: var(--on-secondary);
+  background: color-mix(in srgb, var(--on-secondary) 10%, transparent);
 }
 
+.app-back-home:focus-visible {
+  outline: 2px solid var(--on-secondary);
+  outline-offset: 2px;
+}
+
+/* Home: mesma base clara; acento = marca SimFut (lime) só como preenchimento */
 .home-page {
-  --home-bg: #0d1117;
-  --home-bg-secondary: #161b22;
-  --home-surface: #1f2630;
-  --home-primary: #2f81f7;
-  --home-primary-hover: #1f6feb;
-  --home-primary-dark: #1a3f73;
-  --home-success: #2ea043;
-  --home-success-light: #3fb950;
-  --home-danger: #f85149;
-  --home-brand-lime: #c6f36b;
-  --home-brand-aqua: #3fe0d0;
-  --home-accent: var(--home-brand-aqua);
-  --home-text: #e6edf3;
-  --home-text-muted: #b1bac4;
-  --home-text-disabled: #6e7681;
-  --home-highlight: #f2cc60;
-  --support-footer-bg: rgba(22, 27, 34, 0.92);
-  --support-footer-text: var(--home-text-muted);
-  --support-footer-btn-text: var(--home-text);
-  --support-footer-btn-bg: var(--home-primary);
-  --support-footer-btn-border: color-mix(in srgb, var(--home-primary-hover) 50%, transparent);
-  --support-block-border: color-mix(in srgb, var(--home-primary) 34%, transparent);
-  --support-block-feedback-bg: color-mix(in srgb, var(--home-bg-secondary) 82%, var(--home-primary-dark));
-  --support-donation-end: color-mix(in srgb, var(--home-bg-secondary) 70%, var(--home-primary-dark));
-  --support-footer-btn-hover-bg: var(--home-primary-hover);
-  --support-footer-btn-hover-border: color-mix(in srgb, var(--home-primary-hover) 75%, #ffffff);
   width: min(1200px, 100%);
   margin: 0 auto;
 }
 
 .home-page.app-root {
   box-sizing: border-box;
-  color: var(--home-text);
-  background:
-    radial-gradient(ellipse 120% 80% at 50% -20%, color-mix(in srgb, var(--home-primary) 16%, transparent), transparent 50%),
-    radial-gradient(ellipse 80% 50% at 100% 30%, color-mix(in srgb, var(--home-accent) 7%, transparent), transparent 45%),
-    linear-gradient(180deg, var(--home-bg) 0%, #0b0f15 100%);
 }
 
 .home-competitions {
@@ -891,56 +823,27 @@
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .home-competition-card:hover {
-  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
-  box-shadow: var(--card-hover-shadow);
-}
-
-.home-page .home-competition-card {
-  background: linear-gradient(180deg, var(--home-bg-secondary) 0%, var(--home-surface) 100%);
-  border-color: color-mix(in srgb, var(--home-primary) 28%, transparent);
-  box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.35),
-    0 0 0 1px color-mix(in srgb, var(--home-primary-dark) 45%, transparent);
-}
-
-.home-page .home-competition-card:hover {
-  border-color: color-mix(in srgb, var(--home-primary) 58%, transparent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--home-primary) 22%, var(--home-bg-secondary)) 0%, var(--home-surface) 100%);
-  box-shadow:
-    var(--card-hover-shadow),
-    0 0 0 1px color-mix(in srgb, var(--home-primary-hover) 50%, transparent);
+  border-color: var(--comp-secondary);
+  background: var(--bg-subtle);
 }
 
 .home-competition-card__logo {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
+  padding: 0.35rem;
+  box-sizing: border-box;
   object-fit: contain;
   flex-shrink: 0;
 }
 
-.home-page .home-competition-card__logo {
-  width: 52px;
-  height: 52px;
-  padding: 0.35rem;
-  object-fit: contain;
-  border-radius: 12px;
-  background: linear-gradient(160deg, #f7fbff 0%, #dbe9ff 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 4px 16px rgba(31, 111, 235, 0.15),
-    0 0 0 1px rgba(47, 129, 247, 0.12);
-}
-
 .home-competition-card__logo--placeholder {
   display: block;
-  box-sizing: border-box;
-  background: color-mix(in srgb, var(--home-text-muted) 18%, transparent);
-  box-shadow: none;
+  border-radius: var(--radius-sm);
+  background: var(--input-oficial-bg);
 }
 
 .home-page .home-competition-card--soon {
@@ -950,11 +853,8 @@
 }
 
 .home-page .home-competition-card--soon:hover {
-  border-color: color-mix(in srgb, var(--home-primary) 28%, transparent);
-  background: linear-gradient(180deg, var(--home-bg-secondary) 0%, var(--home-surface) 100%);
-  box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.35),
-    0 0 0 1px color-mix(in srgb, var(--home-primary-dark) 45%, transparent);
+  border-color: var(--border);
+  background: var(--bg-card);
 }
 
 .home-competition-card__body {
@@ -967,13 +867,13 @@
   margin: 0 0 0.2rem;
   font-size: 1.02rem;
   font-weight: 700;
-  color: var(--home-text);
+  color: var(--text);
 }
 
 .home-competition-card__meta {
   margin: 0;
   font-size: 0.78rem;
-  color: var(--home-text-muted);
+  color: var(--text-muted);
   line-height: 1.35;
 }
 
@@ -981,50 +881,12 @@
   flex-shrink: 0;
   font-size: 1.35rem;
   font-weight: 600;
-  color: var(--gold);
-  opacity: 0.85;
+  color: var(--text-muted);
   line-height: 1;
 }
 
-.home-page .home-competition-card__chev {
-  color: var(--home-highlight);
-  opacity: 1;
-}
-
-.home-page .app-title {
-  background: linear-gradient(135deg, #e6edf3 0%, #8bb7ff 48%, #2f81f7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.home-page .app-subtitle {
-  color: var(--home-text-muted);
-}
-
-.home-page .support-footer__btn--email {
-  border-color: color-mix(in srgb, var(--home-accent) 55%, transparent);
-  background: color-mix(in srgb, var(--home-accent) 22%, transparent);
-}
-
-.home-page .support-footer__btn--email:hover {
-  border-color: color-mix(in srgb, var(--home-accent) 75%, transparent);
-  background: color-mix(in srgb, var(--home-accent) 30%, transparent);
-}
-
-.home-page .support-footer__btn--pix {
-  border-color: color-mix(in srgb, var(--home-success) 62%, transparent);
-  background: color-mix(in srgb, var(--home-success) 24%, transparent);
-}
-
-.home-page .support-footer__btn--pix:hover {
-  border-color: color-mix(in srgb, var(--home-success-light) 78%, transparent);
-  background: color-mix(in srgb, var(--home-success-light) 32%, transparent);
-}
-
-.home-page .support-footer__btn--pix.is-copied {
-  border-color: color-mix(in srgb, var(--home-success-light) 86%, transparent);
-  background: color-mix(in srgb, var(--home-success-light) 42%, transparent);
+.home-competition-card:hover .home-competition-card__chev {
+  color: var(--comp-secondary);
 }
 
 /* ===== Home: abertura (hero) ===== */
@@ -1041,7 +903,7 @@
 }
 
 .home-hero__campo {
-  --home-linha-campo: color-mix(in srgb, var(--home-text) 7%, transparent);
+  --home-linha-campo: var(--border);
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -1082,7 +944,7 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--home-brand-lime);
+  color: var(--text-muted);
 }
 
 .home-hero__titulo {
@@ -1091,10 +953,7 @@
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.045em;
-  background: linear-gradient(100deg, var(--home-brand-lime) 0%, var(--home-brand-aqua) 55%, var(--home-primary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--text);
 }
 
 .home-hero__slogan {
@@ -1103,7 +962,7 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.25;
-  color: var(--home-text);
+  color: var(--text);
 }
 
 .home-hero__acoes {
@@ -1122,8 +981,8 @@
   min-height: 48px;
   padding: 0.8rem 1.4rem;
   border-radius: 999px;
-  background: var(--home-brand-lime);
-  color: var(--home-bg);
+  background: var(--comp-primary);
+  color: var(--comp-on-primary);
   font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
@@ -1135,7 +994,7 @@
 }
 
 .home-hero__cta:hover {
-  background: color-mix(in srgb, var(--home-brand-lime) 86%, #ffffff);
+  background: color-mix(in srgb, var(--comp-primary) 85%, var(--comp-secondary));
 }
 
 .home-hero__cta:hover svg {
@@ -1143,7 +1002,7 @@
 }
 
 .home-hero__cta:focus-visible {
-  outline: 2px solid var(--home-brand-aqua);
+  outline: 2px solid var(--comp-secondary);
   outline-offset: 3px;
 }
 
@@ -1168,9 +1027,9 @@
   justify-content: center;
   width: min(300px, 100%);
   padding: 0.9rem 0.7rem;
-  border: 1px solid color-mix(in srgb, var(--home-text) 12%, transparent);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--home-bg-secondary) 88%, transparent);
+  background: var(--bg-card);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1180,16 +1039,16 @@
   gap: 0.6rem;
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--home-text);
+  color: var(--text);
 }
 
 .home-scoreline__gol {
   min-width: 2.4rem;
   padding: 0.2rem 0;
   text-align: center;
-  border: 1px solid color-mix(in srgb, var(--home-brand-aqua) 55%, transparent);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  background: var(--home-bg);
+  background: var(--bg-subtle);
 }
 
 .home-scoreline__x {
@@ -1264,7 +1123,7 @@
   font-size: clamp(1.35rem, 3vw, 1.75rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--home-text);
+  color: var(--text);
 }
 
 .home-selecao__titulo:focus {
@@ -1272,7 +1131,7 @@
 }
 
 .home-selecao__titulo:focus-visible {
-  outline: 2px solid var(--home-brand-aqua);
+  outline: 2px solid var(--comp-secondary);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -1282,9 +1141,9 @@
   gap: 1rem;
   margin-bottom: 1.75rem;
   padding: 1rem;
-  border: 1px solid color-mix(in srgb, var(--home-text) 10%, transparent);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--home-bg-secondary) 72%, transparent);
+  background: var(--bg-card);
 }
 
 @media (min-width: 720px) {
@@ -1306,7 +1165,7 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--home-text-muted);
+  color: var(--text-muted);
 }
 
 .home-segmented {
@@ -1316,9 +1175,9 @@
   gap: 0.25rem;
   max-width: 100%;
   padding: 0.25rem;
-  border: 1px solid color-mix(in srgb, var(--home-text) 10%, transparent);
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--home-bg);
+  background: var(--bg-subtle);
 }
 
 .home-chips {
@@ -1335,7 +1194,7 @@
   font: inherit;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--home-text-muted);
+  color: var(--text-muted);
   cursor: pointer;
   transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
@@ -1348,39 +1207,39 @@
 }
 
 .home-segmented__btn:hover {
-  color: var(--home-text);
-  background: color-mix(in srgb, var(--home-text) 6%, transparent);
+  color: var(--text);
+  background: var(--input-oficial-bg);
 }
 
 .home-segmented__btn[aria-pressed="true"] {
-  color: var(--home-bg);
-  background: var(--home-brand-lime);
+  color: var(--comp-on-primary);
+  background: var(--comp-primary);
 }
 
 .home-chip,
 .home-vazio__btn {
-  border: 1px solid color-mix(in srgb, var(--home-text) 16%, transparent);
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: transparent;
+  background: var(--bg-card);
 }
 
 .home-chip:hover,
 .home-vazio__btn:hover {
-  color: var(--home-text);
-  border-color: color-mix(in srgb, var(--home-text) 32%, transparent);
+  color: var(--text);
+  border-color: var(--comp-secondary);
 }
 
 .home-chip[aria-pressed="true"] {
-  color: var(--home-text);
-  border-color: var(--home-brand-aqua);
-  background: color-mix(in srgb, var(--home-brand-aqua) 16%, transparent);
+  color: var(--on-secondary);
+  border-color: var(--comp-secondary);
+  background: var(--comp-secondary);
 }
 
 .home-segmented__btn:focus-visible,
 .home-chip:focus-visible,
 .home-vazio__btn:focus-visible,
 .home-page .home-competition-card:focus-visible {
-  outline: 2px solid var(--home-brand-aqua);
+  outline: 2px solid var(--comp-secondary);
   outline-offset: 2px;
 }
 
@@ -1398,14 +1257,14 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--home-brand-aqua);
+  color: var(--text-muted);
 }
 
 .home-regiao__titulo::after {
   content: "";
   flex: 1 1 auto;
   height: 1px;
-  background: color-mix(in srgb, var(--home-text) 10%, transparent);
+  background: var(--border);
 }
 
 .home-competition-card__temporada,
@@ -1421,31 +1280,31 @@
 }
 
 .home-competition-card__temporada {
-  color: var(--home-text-muted);
-  border: 1px solid color-mix(in srgb, var(--home-text) 14%, transparent);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
 }
 
 .home-competition-card__soon {
-  color: var(--home-brand-lime);
-  border: 1px solid color-mix(in srgb, var(--home-brand-lime) 40%, transparent);
+  color: var(--text-muted);
+  background: var(--input-oficial-bg);
   text-transform: uppercase;
 }
 
 .home-vazio {
   padding: 2rem 1rem;
   text-align: center;
-  border: 1px dashed color-mix(in srgb, var(--home-text) 18%, transparent);
+  border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
 }
 
 .home-vazio__texto {
   margin: 0 0 1rem;
-  color: var(--home-text-muted);
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
 .home-vazio__texto strong {
-  color: var(--home-text);
+  color: var(--text);
 }
 
 .home-page .support-footer {
@@ -1502,16 +1361,9 @@
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.group-card:hover {
-  border-color: color-mix(in srgb, var(--gold) 35%, transparent);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 
 .group-card__head {
@@ -1520,7 +1372,7 @@
   justify-content: space-between;
   gap: 0.65rem;
   padding: 0.75rem 0.65rem 0.75rem 0.5rem;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 12%, transparent) 0%, transparent 100%);
+  background: var(--bg-subtle);
   border-bottom: 1px solid var(--border);
 }
 
@@ -1545,7 +1397,7 @@
 .group-card__letter {
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--comp-secondary);
   letter-spacing: 0.02em;
   line-height: 1.1;
 }
@@ -1569,8 +1421,8 @@
   font-size: 1.35rem;
   line-height: 1;
   font-weight: 600;
-  color: var(--gold);
-  background: rgba(0, 0, 0, 0.25);
+  color: var(--comp-secondary);
+  background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 8px;
   cursor: pointer;
@@ -1578,9 +1430,8 @@
 }
 
 .group-card__arrow:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
-  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
-  color: var(--gold-hover-bright);
+  background: var(--bg-subtle);
+  border-color: var(--comp-secondary);
 }
 
 .group-card__arrow:disabled {
@@ -1595,25 +1446,22 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
+  color: var(--comp-on-primary);
+  background: var(--comp-primary);
+  border: 1px solid color-mix(in srgb, var(--comp-secondary) 25%, var(--comp-primary));
   padding: 0.55rem 0.8rem;
   border-radius: 999px;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  transition: background 0.15s ease;
 }
 
 .group-card__simulate:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
-  background: color-mix(in srgb, var(--gold) 8%, transparent);
-  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--comp-primary) 85%, var(--comp-secondary));
 }
 
 .group-card__simulate:disabled {
-  opacity: 0.35;
+  opacity: 0.4;
   cursor: not-allowed;
-  transform: none;
 }
 
 .group-card__matches {
@@ -1627,7 +1475,7 @@
   display: flex;
   justify-content: flex-end;
   padding: 0.75rem 0.75rem 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-top: 1px solid var(--border);
 }
 
 .group-card__simbar .group-card__simulate {
@@ -1641,13 +1489,12 @@
   gap: 0.4rem 0.5rem;
   padding: 0.45rem 0.5rem;
   border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-subtle);
   border: 1px solid transparent;
 }
 
 .match-row:focus-within {
-  border-color: color-mix(in srgb, var(--gold) 25%, transparent);
-  background: rgba(0, 0, 0, 0.28);
+  border-color: var(--border-strong);
 }
 
 .match-row__team {
@@ -1722,12 +1569,12 @@
   border: 1px solid var(--input-border);
   border-radius: 6px;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .score-input:focus {
-  border-color: var(--gold-dim);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 20%, transparent);
+  border-color: var(--comp-secondary);
+  outline: 2px solid var(--comp-secondary);
+  outline-offset: 1px;
 }
 
 .score-input::-webkit-outer-spin-button,
@@ -1744,10 +1591,11 @@
 .score-input:disabled,
 .score-input--oficial {
   cursor: default;
-  opacity: 0.92;
-  color: color-mix(in srgb, var(--text) 88%, var(--text-muted));
-  border-color: color-mix(in srgb, var(--input-border) 70%, transparent);
-  box-shadow: none;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--input-oficial-bg);
+  border-color: transparent;
+  outline: none;
 }
 
 .match-row--oficial .score-sep {
@@ -1784,7 +1632,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--bg-subtle);
   border-bottom: 1px solid var(--border);
 }
 
@@ -1797,7 +1645,7 @@
 .standings-table tbody td {
   padding: 0.45rem 0.2rem;
   text-align: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--border);
 }
 
 .standings-table tbody td:first-child {
@@ -1812,22 +1660,14 @@
   border-bottom: none;
 }
 
-.standings-table tbody tr:nth-child(even) {
-  background: rgba(0, 0, 0, 0.12);
-}
-
-.standings-table tbody tr.row-qualify {
-  background: var(--qualify);
-  box-shadow: inset 3px 0 0 var(--qualify-border);
-}
-
 .standings-table tbody tr.row-qualify td:first-child {
   font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--zona-1);
 }
 
 .standings-table .col-pts {
   font-weight: 700;
-  color: var(--gold);
+  color: var(--text);
 }
 
 .standings-legend {
@@ -1837,14 +1677,15 @@
   padding: 0.4rem 0.65rem;
   font-size: 0.65rem;
   color: var(--text-muted);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
 }
 
 .standings-legend__dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(34, 197, 94, 0.8);
+  background: var(--zona-1);
   flex-shrink: 0;
 }
 
@@ -1860,7 +1701,6 @@
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
 }
 
 .knockout__intro-text {
@@ -1879,32 +1719,27 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--sortear-fg);
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
-  border: none;
+  color: var(--comp-on-primary);
+  background: var(--comp-primary);
+  border: 1px solid color-mix(in srgb, var(--comp-secondary) 25%, var(--comp-primary));
   padding: 0.75rem 1.5rem;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 4px 20px color-mix(in srgb, var(--gold) 25%, transparent);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: background 0.15s ease;
 }
 
-.knockout__sortear:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 28px color-mix(in srgb, var(--gold) 35%, transparent);
+.knockout__sortear:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--comp-primary) 85%, var(--comp-secondary));
+}
+
+.knockout__sortear:focus-visible {
+  outline: 2px solid var(--comp-secondary);
+  outline-offset: 2px;
 }
 
 .knockout__sortear:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-  filter: grayscale(0.45);
-}
-
-.knockout__sortear:disabled:hover {
-  transform: none;
-  box-shadow: none;
 }
 
 .knockout__actions {
@@ -1928,8 +1763,8 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
   padding: 0.5rem 1rem;
   border-radius: 999px;
   cursor: pointer;
@@ -1937,8 +1772,8 @@
 }
 
 .knockout__resortear:hover {
-  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
-  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  border-color: var(--comp-secondary);
+  background: var(--bg-subtle);
 }
 
 .knockout__hint {
@@ -1957,12 +1792,10 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1rem 1rem 1.1rem;
-  box-shadow: var(--shadow);
 }
 
 .bracket__round--final {
-  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 8%, transparent) 0%, var(--bg-card) 40%);
+  border-color: var(--comp-secondary);
 }
 
 .bracket__title {
@@ -1971,7 +1804,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--comp-secondary);
 }
 
 .bracket__matches {
@@ -1995,8 +1828,8 @@
 .ko-tie {
   padding: 0.6rem 0.55rem;
   border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
   transition: border-color 0.15s ease;
 }
 
@@ -2005,7 +1838,7 @@
 }
 
 .ko-tie--tie {
-  border-color: rgba(248, 113, 113, 0.45);
+  border-color: var(--erro);
 }
 
 .ko-tie--placeholder {
@@ -2024,7 +1857,7 @@
 .ko-leg + .ko-leg {
   margin-top: 0.5rem;
   padding-top: 0.5rem;
-  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  border-top: 1px dashed var(--border);
 }
 
 .ko-leg__label {
@@ -2068,7 +1901,7 @@
 .ko-tie__agg {
   margin-top: 0.45rem;
   padding-top: 0.45rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border);
   font-size: 0.68rem;
   color: var(--text-muted);
   text-align: center;
@@ -2083,8 +1916,8 @@
   margin-top: 0.45rem;
   padding: 0.4rem 0.35rem;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--gold) 6%, transparent);
-  border: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
 }
 
 .ko-tie__pen-label {
@@ -2093,7 +1926,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--text-muted);
   text-align: center;
   margin-bottom: 0.35rem;
 }
@@ -2133,13 +1966,13 @@
 .ko-match {
   padding: 0.55rem 0.65rem;
   border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
   transition: border-color 0.15s ease;
 }
 
 .ko-match:focus-within:not(.ko-match--disabled) {
-  border-color: color-mix(in srgb, var(--gold) 25%, transparent);
+  border-color: var(--border-strong);
 }
 
 .ko-match--disabled {
@@ -2147,7 +1980,7 @@
 }
 
 .ko-match--tie {
-  border-color: rgba(248, 113, 113, 0.45);
+  border-color: var(--erro);
 }
 
 .ko-match__teams {
@@ -2183,7 +2016,7 @@
 .ko-match__warn {
   margin: 0.45rem 0 0;
   font-size: 0.65rem;
-  color: #fca5a5;
+  color: var(--erro);
   text-align: center;
 }
 
@@ -2192,12 +2025,8 @@
   text-align: center;
   padding: 1.25rem 1rem;
   border-radius: var(--radius);
-  border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--gold) 15%, transparent) 0%,
-    var(--champion-bg-end) 100%
-  );
+  border-top: 3px solid var(--comp-primary);
+  background: var(--comp-secondary);
 }
 
 .knockout__champion-label {
@@ -2206,7 +2035,7 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--on-secondary);
   margin-bottom: 0.35rem;
 }
 
@@ -2217,7 +2046,7 @@
   gap: 0.5rem;
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--text);
+  color: var(--on-secondary);
 }
 
 .knockout__champion-name .team-escudo {
@@ -2231,30 +2060,26 @@
   padding: 1rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--support-footer-bg);
-  box-shadow: var(--shadow);
+  background: var(--bg-card);
   display: grid;
   gap: 0.9rem;
 }
 
 .support-block {
-  border: 1px solid var(--support-block-border);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.9rem 0.85rem;
 }
 
-.support-block--feedback {
-  background: var(--support-block-feedback-bg);
-}
-
+.support-block--feedback,
 .support-block--donation {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 8%, transparent) 0%, var(--support-donation-end) 100%);
+  background: var(--bg-subtle);
 }
 
 .support-footer__text {
   margin: 0;
   font-size: 0.84rem;
-  color: var(--support-footer-text);
+  color: var(--text-muted);
   line-height: 1.5;
   text-align: center;
 }
@@ -2273,188 +2098,29 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--support-footer-btn-text);
+  color: var(--text);
   text-decoration: none;
-  background: var(--support-footer-btn-bg);
-  border: 1px solid var(--support-footer-btn-border);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
   padding: 0.62rem 1rem;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .support-footer__btn:hover {
-  border-color: var(--support-footer-btn-hover-border);
-  background: var(--support-footer-btn-hover-bg);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  border-color: var(--comp-secondary);
+  background: var(--bg-subtle);
 }
 
-.support-footer__btn--email {
-  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
-  background: color-mix(in srgb, var(--gold) 14%, transparent);
-}
-
-.support-footer__btn--email:hover {
-  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
-  background: color-mix(in srgb, var(--gold) 22%, transparent);
-}
-
-.support-footer__btn--pix {
-  border-color: rgba(57, 201, 161, 0.55);
-  background: rgba(57, 201, 161, 0.2);
-}
-
-.support-footer__btn--pix:hover {
-  border-color: rgba(57, 201, 161, 0.75);
-  background: rgba(57, 201, 161, 0.28);
-}
-
-.support-footer__btn--paypal {
-  border-color: rgba(78, 139, 255, 0.58);
-  background: rgba(78, 139, 255, 0.2);
-}
-
-.support-footer__btn--paypal:hover {
-  border-color: rgba(78, 139, 255, 0.78);
-  background: rgba(78, 139, 255, 0.3);
+.support-footer__btn:focus-visible {
+  outline: 2px solid var(--comp-secondary);
+  outline-offset: 2px;
 }
 
 .support-footer__btn--pix.is-copied {
-  border-color: rgba(34, 197, 94, 0.72);
-  background: rgba(34, 197, 94, 0.32);
-}
-
-.theme-libertadores .support-footer__btn:hover {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-}
-
-.theme-copa-brasil .support-footer__btn:hover {
-  box-shadow:
-    0 6px 20px color-mix(in srgb, var(--copa-hover) 35%, transparent),
-    0 0 18px color-mix(in srgb, var(--copa-glow) 18%, transparent);
-}
-
-.theme-copa-brasil .app-title {
-  background: linear-gradient(135deg, #f2f5ef 0%, #f0cf67 55%, #d9b84f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.theme-copa-brasil .app-back-home:hover {
-  color: #f2f5ef;
-  border-color: color-mix(in srgb, var(--copa-glow) 70%, transparent);
-  background: color-mix(in srgb, var(--copa-hover) 48%, transparent);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--copa-glow) 28%, transparent);
-}
-
-.theme-copa-brasil .knockout__resortear:hover {
-  color: #f2f5ef;
-  border-color: color-mix(in srgb, var(--copa-glow) 55%, transparent);
-  background: color-mix(in srgb, var(--copa-hover) 38%, transparent);
-}
-
-.theme-copa-brasil .knockout__sortear {
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
-  color: var(--sortear-fg);
-  border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent);
-  box-shadow:
-    0 4px 22px color-mix(in srgb, var(--gold) 32%, transparent),
-    0 0 0 1px color-mix(in srgb, #ffffff 12%, transparent);
-}
-
-.theme-copa-brasil .knockout__sortear:hover {
-  background: linear-gradient(135deg, var(--copa-hover) 0%, var(--bg-deep) 100%);
-  color: #f2f5ef;
-  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-  box-shadow:
-    0 6px 28px color-mix(in srgb, var(--copa-hover) 45%, transparent),
-    0 0 26px color-mix(in srgb, var(--gold) 22%, transparent);
-}
-
-.theme-copa-brasil .knockout__sortear:disabled {
-  opacity: 0.32;
-  color: color-mix(in srgb, var(--sortear-fg) 55%, transparent);
-  background: color-mix(in srgb, var(--gold) 22%, var(--bg-deep));
-  border-color: color-mix(in srgb, #ffffff 10%, transparent);
-  filter: grayscale(0.55) brightness(0.92);
-}
-
-.theme-copa-brasil .knockout__sortear:disabled:hover {
-  background: color-mix(in srgb, var(--gold) 22%, var(--bg-deep));
-  color: color-mix(in srgb, var(--sortear-fg) 55%, transparent);
-  border-color: color-mix(in srgb, #ffffff 10%, transparent);
-}
-
-.theme-copa-brasil .bracket__round {
-  box-shadow:
-    var(--shadow),
-    0 0 0 1px color-mix(in srgb, var(--copa-glow) 20%, transparent);
-}
-
-.theme-copa-brasil .bracket__round--final {
-  box-shadow:
-    var(--shadow),
-    0 0 0 1px color-mix(in srgb, var(--copa-glow) 45%, transparent),
-    0 0 36px color-mix(in srgb, var(--copa-glow) 14%, transparent);
-}
-
-.theme-copa-brasil .ko-tie:not(.ko-tie--placeholder):hover,
-.theme-copa-brasil .ko-match:not(.ko-match--disabled):hover {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--copa-glow) 30%, transparent);
-}
-
-.theme-champions-league .app-title {
-  background: linear-gradient(135deg, #ffffff 0%, #a8c4ff 55%, #6b9fff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.theme-champions-league .app-back-home:hover {
-  color: #ffffff;
-  border-color: rgba(47, 91, 255, 0.65);
-  background: rgba(27, 60, 140, 0.55);
-  box-shadow: 0 0 20px rgba(47, 91, 255, 0.25);
-}
-
-.theme-champions-league .knockout__sortear {
-  background: var(--ucl-btn);
-  color: #ffffff;
-  border: 1px solid rgba(47, 91, 255, 0.5);
-  box-shadow: 0 4px 20px rgba(27, 60, 140, 0.45);
-}
-
-.theme-champions-league .knockout__sortear:hover {
-  background: var(--ucl-btn-hover);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 6px 28px rgba(47, 91, 255, 0.4);
-}
-
-.theme-champions-league .bracket__round {
-  border: 1px solid var(--ucl-card-border);
-  box-shadow: var(--shadow), 0 0 0 1px rgba(27, 60, 140, 0.35);
-}
-
-.theme-champions-league .bracket__round--final {
-  border-color: rgba(47, 91, 255, 0.65);
-  box-shadow:
-    var(--shadow),
-    0 0 0 1px rgba(47, 91, 255, 0.4),
-    0 0 32px rgba(47, 91, 255, 0.12);
-}
-
-.theme-champions-league .ko-tie:not(.ko-tie--placeholder):hover,
-.theme-champions-league .ko-match:not(.ko-match--disabled):hover {
-  box-shadow: 0 0 0 1px rgba(47, 91, 255, 0.35);
-}
-
-.theme-champions-league .support-footer__btn:hover {
-  background: var(--ucl-btn-hover);
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 6px 18px rgba(47, 91, 255, 0.35);
+  color: var(--zona-1);
+  border-color: var(--zona-1);
 }
 
 /* ——— Champions League 26/27 — fase de liga ——— */
@@ -2472,7 +2138,6 @@
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 12px;
-  box-shadow: var(--shadow);
   overflow: hidden;
 }
 
@@ -2496,7 +2161,7 @@
   gap: 0.75rem;
   padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--border);
-  background: color-mix(in srgb, #000000 22%, var(--bg-card));
+  background: var(--bg-subtle);
 }
 
 .ucl-liga__panel-title {
@@ -2505,7 +2170,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--comp-secondary);
 }
 
 .ucl-liga__rodada-btn {
@@ -2524,8 +2189,8 @@
 }
 
 .ucl-liga__rodada-btn:hover:not(:disabled) {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--comp-secondary);
+  color: var(--comp-secondary);
 }
 
 .ucl-liga__rodada-btn:disabled {
@@ -2569,18 +2234,13 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);
-  background: color-mix(in srgb, #000000 35%, var(--bg-card));
+  background: var(--bg-subtle);
   border-bottom: 1px solid var(--border);
 }
 
 .ucl-liga-table thead th.ucl-liga-table__time {
   text-align: left;
   padding-left: 0.55rem;
-}
-
-.ucl-liga-table thead th.ucl-liga-table__pts-h,
-.ucl-liga-table__pts {
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 .ucl-liga-table tbody tr {
@@ -2594,10 +2254,6 @@
   color: var(--text);
   border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
   vertical-align: middle;
-}
-
-.ucl-liga-table tbody tr:nth-child(even) {
-  background: rgba(0, 0, 0, 0.1);
 }
 
 .ucl-liga-table__pos {
@@ -2671,34 +2327,7 @@
 
 .ucl-liga-table__pts {
   font-weight: 800;
-  color: var(--gold);
-}
-
-.ucl-liga-table__row--r16 {
-  background: rgba(47, 91, 255, 0.28) !important;
-  box-shadow: inset 3px 0 0 #4d7cff;
-}
-
-.ucl-liga-table__row--r16 .ucl-liga-table__pos {
-  color: #b8d0ff;
-}
-
-.ucl-liga-table__row--playoff {
-  background: rgba(56, 189, 248, 0.12) !important;
-  box-shadow: inset 3px 0 0 #38bdf8;
-}
-
-.ucl-liga-table__row--playoff .ucl-liga-table__pos {
-  color: #7dd3fc;
-}
-
-.ucl-liga-table__row--out {
-  background: rgba(255, 80, 80, 0.08) !important;
-  box-shadow: inset 3px 0 0 #e06060;
-}
-
-.ucl-liga-table__row--out .ucl-liga-table__pos {
-  color: #f08080;
+  color: var(--text);
 }
 
 .ucl-liga__legend {
@@ -2726,18 +2355,6 @@
   flex-shrink: 0;
 }
 
-.ucl-liga__legend-item--r16::before {
-  background: #4d7cff;
-}
-
-.ucl-liga__legend-item--playoff::before {
-  background: #38bdf8;
-}
-
-.ucl-liga__legend-item--out::before {
-  background: #e06060;
-}
-
 .ucl-liga__match-list {
   list-style: none;
   margin: 0;
@@ -2760,16 +2377,21 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--sortear-fg);
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
-  border: none;
+  color: var(--comp-on-primary);
+  background: var(--comp-primary);
+  border: 1px solid color-mix(in srgb, var(--comp-secondary) 25%, var(--comp-primary));
   padding: 0.55rem 1.1rem;
   border-radius: 999px;
   cursor: pointer;
 }
 
 .ucl-liga__simular:hover:not(:disabled) {
-  filter: brightness(1.08);
+  background: color-mix(in srgb, var(--comp-primary) 85%, var(--comp-secondary));
+}
+
+.ucl-liga__simular:focus-visible {
+  outline: 2px solid var(--comp-secondary);
+  outline-offset: 2px;
 }
 
 .ucl-liga__simular:disabled {
@@ -2924,12 +2546,8 @@
   gap: 0.55rem;
   padding: 0.7rem 0.75rem;
   border-radius: 10px;
-  background: color-mix(in srgb, #000000 22%, var(--bg-card));
-  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
-}
-
-.ucl-liga-match--oficial {
-  border-color: color-mix(in srgb, var(--gold) 35%, var(--border));
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
 }
 
 .ucl-liga-match__side {
@@ -2993,20 +2611,22 @@
   font-size: 0.9rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
   border-radius: 6px;
-  color: #0a1628;
+  color: var(--text);
 }
 
 .ucl-liga-match__input:focus {
-  outline: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-color: var(--comp-secondary);
+  outline: 2px solid var(--comp-secondary);
   outline-offset: 1px;
 }
 
 .ucl-liga-match__input:read-only {
-  background: color-mix(in srgb, var(--gold) 18%, #ffffff);
-  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  background: var(--input-oficial-bg);
+  border-color: transparent;
+  outline: none;
   cursor: default;
 }
 
@@ -3031,178 +2651,50 @@
   }
 }
 
-/* Europa League — paleta laranja/preto */
-.theme-europa-league {
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.52);
-  --uel-btn: #ff5a00;
-  --uel-btn-hover: #ff7a1a;
-  --uel-btn-active: #cc4700;
-  --uel-glow: #ff6a00;
-  --bg-deep: #0b0b0b;
-  --bg-card: #121212;
-  --bg-card-hover: #1e1e1e;
-  --gold: #ff5a00;
-  --gold-dim: #cc4700;
-  --gold-hover-bright: #ff7a1a;
-  --border: rgba(255, 90, 0, 0.35);
-  --text: #ffffff;
-  --text-muted: #cfcfcf;
-  --accent-green: #ff5a00;
-  --input-bg: #0b0b0b;
-  --sortear-fg: #ffffff;
-  --bg-glow-a: color-mix(in srgb, #ff6a00 22%, transparent);
-  --bg-glow-b: color-mix(in srgb, #ff9a3c 14%, transparent);
-  --gradient-base-start: #0b0b0b;
-  --gradient-base-end: #121212;
-  --support-donation-end: color-mix(in srgb, #1e1e1e 70%, #0b0b0b);
-  --pill-bg: rgba(255, 90, 0, 0.16);
-  --support-footer-bg: rgba(18, 18, 18, 0.94);
-  --support-footer-text: #cfcfcf;
-  --support-footer-btn-text: #ffffff;
-  --support-footer-btn-bg: #ff5a00;
-  --support-footer-btn-border: rgba(255, 154, 60, 0.45);
-  --support-block-border: rgba(255, 90, 0, 0.35);
-  --support-block-feedback-bg: rgba(11, 11, 11, 0.6);
-  --champion-bg-end: rgba(255, 90, 0, 0.24);
-  --support-footer-btn-hover-bg: #ff7a1a;
-  --support-footer-btn-hover-border: rgba(255, 255, 255, 0.3);
-  --input-border: rgba(255, 90, 0, 0.5);
-  --card-hover-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+/* Zonas da tabela (ligas): padrão comum — faixa fina na posição + número na cor da zona */
+.ucl-liga-table__row--r16 .ucl-liga-table__pos,
+.ucl-liga-table__row--libertadores .ucl-liga-table__pos {
+  color: var(--zona-1);
+  box-shadow: inset 3px 0 0 var(--zona-1);
 }
 
-.theme-europa-league .app-title {
-  background: linear-gradient(135deg, #ffffff 0%, #ffb27a 55%, #ff5a00 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.ucl-liga-table__row--playoff .ucl-liga-table__pos,
+.ucl-liga-table__row--preLibertadores .ucl-liga-table__pos {
+  color: var(--zona-2);
+  box-shadow: inset 3px 0 0 var(--zona-2);
 }
 
-.theme-europa-league .app-subtitle {
-  color: #cfcfcf;
+.ucl-liga-table__row--sulamericana .ucl-liga-table__pos {
+  color: var(--zona-3);
+  box-shadow: inset 3px 0 0 var(--zona-3);
 }
 
-.theme-europa-league .app-back-home:hover {
-  color: #ffffff;
-  border-color: rgba(255, 122, 26, 0.7);
-  background: rgba(255, 90, 0, 0.42);
-  box-shadow: 0 0 22px rgba(255, 106, 0, 0.3);
+.ucl-liga-table__row--out .ucl-liga-table__pos,
+.ucl-liga-table__row--rebaixamento .ucl-liga-table__pos {
+  color: var(--zona-4);
+  box-shadow: inset 3px 0 0 var(--zona-4);
 }
 
-.theme-europa-league .bracket__round {
-  border-color: rgba(255, 90, 0, 0.5);
-  box-shadow: var(--shadow), 0 0 0 1px rgba(255, 90, 0, 0.22);
+.ucl-liga__legend-item--r16::before,
+.ucl-liga__legend-item--libertadores::before {
+  background: var(--zona-1);
 }
 
-.theme-europa-league .bracket__round--final {
-  border-color: rgba(255, 122, 26, 0.72);
-  box-shadow:
-    var(--shadow),
-    0 0 0 1px rgba(255, 122, 26, 0.3),
-    0 0 30px rgba(255, 106, 0, 0.12);
+.ucl-liga__legend-item--playoff::before,
+.ucl-liga__legend-item--preLibertadores::before {
+  background: var(--zona-2);
 }
 
-.theme-europa-league .ko-tie:not(.ko-tie--placeholder):hover,
-.theme-europa-league .ko-match:not(.ko-match--disabled):hover {
-  box-shadow: 0 0 0 1px rgba(255, 122, 26, 0.35);
+.ucl-liga__legend-item--sulamericana::before {
+  background: var(--zona-3);
 }
 
-.theme-europa-league .score-input:focus {
-  border-color: #ff7a1a;
-  box-shadow: 0 0 0 2px rgba(255, 90, 0, 0.28);
+.ucl-liga__legend-item--out::before,
+.ucl-liga__legend-item--rebaixamento::before {
+  background: var(--zona-4);
 }
 
-.theme-europa-league .support-footer__btn:hover {
-  background: var(--uel-btn-hover);
-  border-color: rgba(255, 255, 255, 0.36);
-  box-shadow: 0 6px 18px rgba(255, 106, 0, 0.35);
-}
-
-.theme-europa-league .support-footer__btn:active {
-  background: var(--uel-btn-active);
-}
-
-/* Copa do Mundo 2026 */
-.theme-world-cup-2026 {
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-  --wc-btn: #3a86ff;
-  --wc-btn-hover: #4cc9f0;
-  --wc-green: #1faa59;
-  --wc-red: #e63946;
-  --bg-deep: #050a14;
-  --bg-card: #0b1f3b;
-  --bg-card-hover: #0f2a4d;
-  --gold: #3a86ff;
-  --gold-dim: #2a6fd4;
-  --gold-hover-bright: #4cc9f0;
-  --border: rgba(58, 134, 255, 0.28);
-  --text: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.72);
-  --accent-green: #1faa59;
-  --input-bg: #050a14;
-  --sortear-fg: #ffffff;
-  --bg-glow-a: color-mix(in srgb, #3a86ff 18%, transparent);
-  --bg-glow-b: color-mix(in srgb, #1faa59 10%, transparent);
-  --gradient-base-start: #050a14;
-  --gradient-base-end: #071018;
-  --support-donation-end: color-mix(in srgb, #0b1f3b 70%, #000000);
-  --pill-bg: rgba(58, 134, 255, 0.15);
-  --support-footer-bg: rgba(11, 31, 59, 0.92);
-  --support-footer-text: rgba(255, 255, 255, 0.85);
-  --support-footer-btn-text: #ffffff;
-  --support-footer-btn-bg: #3a86ff;
-  --support-footer-btn-border: rgba(76, 201, 240, 0.45);
-  --support-block-border: rgba(58, 134, 255, 0.35);
-  --support-block-feedback-bg: rgba(5, 10, 20, 0.55);
-  --champion-bg-end: rgba(31, 170, 89, 0.2);
-  --support-footer-btn-hover-bg: #4cc9f0;
-  --support-footer-btn-hover-border: rgba(255, 255, 255, 0.35);
-  --input-border: rgba(58, 134, 255, 0.45);
-  --card-hover-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-  --qualify: rgba(31, 170, 89, 0.16);
-  --qualify-border: rgba(31, 170, 89, 0.55);
-}
-
-.theme-world-cup-2026 .app-title {
-  background: linear-gradient(135deg, #ffffff 0%, #7eb8ff 45%, #4cc9f0 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.theme-world-cup-2026 .app-subtitle__badge {
-  color: var(--wc-green);
-  font-weight: 600;
-}
-
-.theme-world-cup-2026 .app-back-home:hover {
-  color: #ffffff;
-  border-color: rgba(76, 201, 240, 0.55);
-  background: rgba(58, 134, 255, 0.35);
-  box-shadow: 0 0 20px rgba(58, 134, 255, 0.25);
-}
-
-.theme-world-cup-2026 .group-card__simulate {
-  background: var(--wc-btn);
-  color: #ffffff;
-  border-color: rgba(76, 201, 240, 0.45);
-}
-
-.theme-world-cup-2026 .group-card__simulate:hover:not(:disabled) {
-  background: var(--wc-btn-hover);
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #050a14;
-}
-
-.theme-world-cup-2026 .standings-legend__dot {
-  background: var(--wc-green);
-}
-
-.theme-world-cup-2026 .support-footer__btn:hover {
-  background: var(--wc-btn-hover);
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 6px 18px rgba(58, 134, 255, 0.35);
-}
-
+/* Copa do Mundo 2026 — ajustes de layout (12 grupos, melhores terceiros) */
 .theme-world-cup-2026 .standings-table .team-line__name {
   word-break: break-word;
 }
@@ -3220,27 +2712,11 @@
 }
 
 .theme-world-cup-2026 .standings-legend__dot--third-slot {
-  background: var(--wc-btn-hover);
+  background: var(--zona-2);
 }
 
-.theme-world-cup-2026 .standings-table tbody tr.row-qualify-third {
-  background: color-mix(in srgb, var(--wc-btn) 14%, transparent);
-  box-shadow: inset 3px 0 0 var(--wc-btn-hover);
-}
-
-.theme-world-cup-2026 .standings-table tbody tr.row-qualify-third td.col-pts {
-  color: var(--wc-btn-hover);
-}
-
-.theme-world-cup-2026 .phase-tabs {
-  background: rgba(0, 0, 0, 0.35);
-  border-color: rgba(58, 134, 255, 0.25);
-}
-
-.theme-world-cup-2026 .phase-tabs__btn--active {
-  color: var(--wc-btn-hover);
-  background: color-mix(in srgb, var(--wc-btn) 18%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--wc-btn-hover) 40%, transparent);
+.theme-world-cup-2026 .standings-table tbody tr.row-qualify-third td:first-child {
+  box-shadow: inset 3px 0 0 var(--zona-2);
 }
 
 .theme-world-cup-2026 .knockout {
@@ -3250,195 +2726,15 @@
 }
 
 .theme-world-cup-2026 .wc-knockout__err {
-  color: var(--wc-red);
+  color: var(--erro);
   text-align: center;
   margin: 1rem 0;
-}
-
-.theme-world-cup-2026 .bracket__round {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--bg-card) 88%, transparent);
-  box-shadow: var(--shadow);
-}
-
-.theme-world-cup-2026 .bracket__round--third {
-  border-color: color-mix(in srgb, var(--wc-btn-hover) 35%, var(--border));
-}
-
-.theme-world-cup-2026 .bracket__round--final {
-  border-color: color-mix(in srgb, var(--wc-green) 45%, var(--border));
-  box-shadow:
-    var(--shadow),
-    0 0 0 1px color-mix(in srgb, var(--wc-green) 28%, transparent);
-}
-
-.theme-world-cup-2026 .ko-tie:not(.ko-tie--placeholder):hover,
-.theme-world-cup-2026 .ko-match:not(.ko-match--disabled):hover {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--wc-btn-hover) 40%, transparent);
 }
 
 @media (min-width: 1100px) {
   .theme-world-cup-2026 .groups-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-
-/* Torneo Clausura — celeste argentino */
-.theme-clausura {
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --bg-deep: #0b1524;
-  --bg-card: #132338;
-  --bg-card-hover: #1a2f4a;
-  --gold: #74c0fc;
-  --gold-dim: #4dabf7;
-  --gold-hover-bright: #a5d8ff;
-  --border: color-mix(in srgb, #2c4a6e 85%, transparent);
-  --text: #f0f6fc;
-  --text-muted: #9db0c7;
-  --accent-green: #74c0fc;
-  --input-bg: #0e1a2c;
-  --sortear-fg: #0b1524;
-  --bg-glow-a: color-mix(in srgb, #74c0fc 14%, transparent);
-  --bg-glow-b: color-mix(in srgb, #ffffff 6%, transparent);
-  --gradient-base-start: #0b1524;
-  --gradient-base-end: #07101c;
-  --support-donation-end: rgba(11, 21, 36, 0.55);
-  --pill-bg: rgba(0, 0, 0, 0.22);
-  --support-footer-bg: rgba(0, 0, 0, 0.24);
-  --support-footer-text: #b4c4d8;
-  --support-footer-btn-text: #f0f6fc;
-  --support-footer-btn-bg: rgba(255, 255, 255, 0.07);
-  --support-footer-btn-border: rgba(255, 255, 255, 0.12);
-  --support-block-border: rgba(255, 255, 255, 0.06);
-  --support-block-feedback-bg: rgba(255, 255, 255, 0.03);
-  --champion-bg-end: rgba(0, 0, 0, 0.2);
-  --support-footer-btn-hover-bg: rgba(255, 255, 255, 0.14);
-  --support-footer-btn-hover-border: rgba(255, 255, 255, 0.25);
-  --input-border: rgba(255, 255, 255, 0.12);
-  --card-hover-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-}
-
-.theme-clausura .app-title {
-  color: var(--gold);
-}
-
-.theme-clausura .app-back-home:hover {
-  color: var(--gold-hover-bright);
-}
-
-.theme-clausura .support-footer__btn:hover {
-  background: var(--support-footer-btn-hover-bg);
-  border-color: var(--support-footer-btn-hover-border);
-}
-
-.theme-clausura .bracket__round,
-.theme-clausura .chave-slot:not(.chave-slot--empty):hover {
-  border-color: color-mix(in srgb, var(--gold) 40%, var(--border));
-}
-
-/* Brasileirão Série A — Emerald Night */
-.theme-brasileirao {
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --bg-deep: #091e24;
-  --bg-card: #102d34;
-  --bg-card-hover: #163d43;
-  --gold: #f5d547;
-  --gold-dim: #c6aa35;
-  --gold-hover-bright: #ffe66d;
-  --border: color-mix(in srgb, #24454b 90%, transparent);
-  --text: #f4f8f7;
-  --text-muted: #9bb5b5;
-  --accent-green: #168b78;
-  --input-bg: #0b252b;
-  --sortear-fg: #091e24;
-  --bg-glow-a: color-mix(in srgb, #168b78 14%, transparent);
-  --bg-glow-b: color-mix(in srgb, #f5d547 8%, transparent);
-  --gradient-base-start: #091e24;
-  --gradient-base-end: #061319;
-  --support-donation-end: rgba(9, 30, 36, 0.55);
-  --pill-bg: rgba(0, 0, 0, 0.22);
-  --support-footer-bg: rgba(0, 0, 0, 0.24);
-  --support-footer-text: #b7cfcf;
-  --support-footer-btn-text: #f4f8f7;
-  --support-footer-btn-bg: rgba(255, 255, 255, 0.07);
-  --support-footer-btn-border: rgba(255, 255, 255, 0.12);
-  --support-block-border: rgba(255, 255, 255, 0.06);
-  --support-block-feedback-bg: rgba(255, 255, 255, 0.03);
-  --champion-bg-end: rgba(0, 0, 0, 0.2);
-  --support-footer-btn-hover-bg: rgba(255, 255, 255, 0.14);
-  --support-footer-btn-hover-border: rgba(255, 255, 255, 0.25);
-  --input-border: rgba(255, 255, 255, 0.12);
-  --card-hover-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-  --zona-libertadores: #36b6a2;
-  --zona-pre-libertadores: #62a5d9;
-  --zona-sulamericana: #c6aa35;
-  --zona-rebaixamento: #e06060;
-}
-
-.theme-brasileirao .app-title {
-  color: var(--gold);
-}
-
-.theme-brasileirao .app-back-home:hover {
-  color: var(--gold-hover-bright);
-}
-
-.theme-brasileirao .support-footer__btn:hover {
-  background: var(--support-footer-btn-hover-bg);
-  border-color: var(--support-footer-btn-hover-border);
-}
-
-.theme-brasileirao .ucl-liga-table__row--libertadores {
-  background: color-mix(in srgb, var(--zona-libertadores) 22%, transparent) !important;
-  box-shadow: inset 3px 0 0 var(--zona-libertadores);
-}
-
-.theme-brasileirao .ucl-liga-table__row--libertadores .ucl-liga-table__pos {
-  color: color-mix(in srgb, var(--zona-libertadores) 70%, #fff);
-}
-
-.theme-brasileirao .ucl-liga-table__row--preLibertadores {
-  background: color-mix(in srgb, var(--zona-pre-libertadores) 18%, transparent) !important;
-  box-shadow: inset 3px 0 0 var(--zona-pre-libertadores);
-}
-
-.theme-brasileirao .ucl-liga-table__row--preLibertadores .ucl-liga-table__pos {
-  color: color-mix(in srgb, var(--zona-pre-libertadores) 70%, #fff);
-}
-
-.theme-brasileirao .ucl-liga-table__row--sulamericana {
-  background: color-mix(in srgb, var(--zona-sulamericana) 16%, transparent) !important;
-  box-shadow: inset 3px 0 0 var(--zona-sulamericana);
-}
-
-.theme-brasileirao .ucl-liga-table__row--sulamericana .ucl-liga-table__pos {
-  color: color-mix(in srgb, var(--zona-sulamericana) 65%, #fff);
-}
-
-.theme-brasileirao .ucl-liga-table__row--rebaixamento {
-  background: color-mix(in srgb, var(--zona-rebaixamento) 14%, transparent) !important;
-  box-shadow: inset 3px 0 0 var(--zona-rebaixamento);
-}
-
-.theme-brasileirao .ucl-liga-table__row--rebaixamento .ucl-liga-table__pos {
-  color: color-mix(in srgb, var(--zona-rebaixamento) 70%, #fff);
-}
-
-.theme-brasileirao .ucl-liga__legend-item--libertadores::before {
-  background: var(--zona-libertadores);
-}
-
-.theme-brasileirao .ucl-liga__legend-item--preLibertadores::before {
-  background: var(--zona-pre-libertadores);
-}
-
-.theme-brasileirao .ucl-liga__legend-item--sulamericana::before {
-  background: var(--zona-sulamericana);
-}
-
-.theme-brasileirao .ucl-liga__legend-item--rebaixamento::before {
-  background: var(--zona-rebaixamento);
 }
 
 @media (min-width: 768px) {

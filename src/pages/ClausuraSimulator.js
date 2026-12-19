@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
+import logoClausura from "../assets/lpf-logo-wikimedia.png";
 import Escudo from "../components/Escudo";
 import { idPorNome } from "../data/times/adaptadorNomes";
 import {
@@ -169,6 +170,7 @@ export default function ClausuraSimulator() {
         <Link className="app-back-home" to="/">
           ← Competições
         </Link>
+        <img className="app-header__logo" src={logoClausura} alt="" />
         <h1 className="app-title">Torneo Clausura 2026</h1>
       </header>
 

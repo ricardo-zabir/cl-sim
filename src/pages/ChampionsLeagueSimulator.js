@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
+import logoChampionsLeague from "../assets/Logo_UEFA_Champions_League.png";
 import Escudo from "../components/Escudo";
 import { idPorNome } from "../data/times/adaptadorNomes";
 import {
@@ -771,6 +772,7 @@ export default function ChampionsLeagueSimulator() {
             </button>
           </span>
         </div>
+        <img className="app-header__logo" src={logoChampionsLeague} alt="" />
         <h1 className="app-title">Champions League 26/27</h1>
       </header>
 

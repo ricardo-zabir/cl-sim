@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
+import logoBrasileirao from "../assets/brasileirao-serie-a-2022.png";
 import Escudo from "../components/Escudo";
 import { idPorNome } from "../data/times/adaptadorNomes";
 import {
@@ -177,6 +178,7 @@ export default function BrasileiraoSimulator() {
         <Link className="app-back-home" to="/">
           ← Competições
         </Link>
+        <img className="app-header__logo" src={logoBrasileirao} alt="" />
         <h1 className="app-title">Brasileirão Série A 2026</h1>
       </header>
 
