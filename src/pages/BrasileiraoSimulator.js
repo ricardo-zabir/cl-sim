@@ -8,7 +8,8 @@ import React, {
 } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
-import { escudoCopaPorNome } from "../escudosCopaBrasil";
+import Escudo from "../components/Escudo";
+import { idPorNome } from "../data/times/adaptadorNomes";
 import {
   TOTAL_RODADAS_BRA,
   PLACARES_OFICIAIS_BRA,
@@ -20,29 +21,6 @@ import {
 
 const EMAIL_CONTATO = "ricardofonseca.zabir@hotmail.com";
 const CHAVE_PIX_TEMPLATE = "75df5998-b352-4f8b-a0c1-38bedec43b2c";
-
-function Escudo({ nome, className = "team-escudo", style }) {
-  const src = escudoCopaPorNome(nome);
-  if (!src) {
-    return (
-      <span
-        className={`${className} team-escudo--placeholder`}
-        style={style}
-        aria-hidden
-      />
-    );
-  }
-  return (
-    <img
-      src={src}
-      alt=""
-      className={className}
-      style={style}
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
 
 function fmtSg(sg) {
   if (sg > 0) return `+${sg}`;
@@ -175,7 +153,7 @@ export default function BrasileiraoSimulator() {
               <td className="ucl-liga-table__pos">{pos}</td>
               <td className="ucl-liga-table__time">
                 <span className="ucl-liga-table__team">
-                  <Escudo nome={row.nome} className="ucl-liga-table__escudo" />
+                  <Escudo id={idPorNome("brasileirao", row.nome)} nome={row.nome} className="ucl-liga-table__escudo" />
                   <span className="ucl-liga-table__name" title={row.nome}>
                     {row.nome}
                   </span>
@@ -279,7 +257,7 @@ export default function BrasileiraoSimulator() {
                     <span className="ucl-liga-match__name" title={jogo.casa}>
                       {jogo.casa}
                     </span>
-                    <Escudo nome={jogo.casa} className="ucl-liga-match__escudo" />
+                    <Escudo id={idPorNome("brasileirao", jogo.casa)} nome={jogo.casa} className="ucl-liga-match__escudo" />
                   </div>
                   <div className="ucl-liga-match__score">
                     <input
@@ -319,7 +297,7 @@ export default function BrasileiraoSimulator() {
                     />
                   </div>
                   <div className="ucl-liga-match__side ucl-liga-match__side--away">
-                    <Escudo nome={jogo.fora} className="ucl-liga-match__escudo" />
+                    <Escudo id={idPorNome("brasileirao", jogo.fora)} nome={jogo.fora} className="ucl-liga-match__escudo" />
                     <span className="ucl-liga-match__name" title={jogo.fora}>
                       {jogo.fora}
                     </span>

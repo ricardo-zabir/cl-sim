@@ -1,7 +1,8 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
-import { escudoUELPorNome } from "../escudosEuropaLeague";
+import Escudo from "../components/Escudo";
+import { idPorNome } from "../data/times/adaptadorNomes";
 import {
   montarSemifinaisEuropaLeague,
   montarChaveamentoEuropaLeague,
@@ -10,20 +11,6 @@ import { vencedorFinal, agregadoConfronto, placarKo } from "../knockoutLogic";
 
 const EMAIL_CONTATO = "ricardofonseca.zabir@hotmail.com";
 const CHAVE_PIX_TEMPLATE = "75df5998-b352-4f8b-a0c1-38bedec43b2c";
-
-function Escudo({ nome }) {
-  const src = escudoUELPorNome(nome);
-  if (!src) return null;
-  return (
-    <img
-      src={src}
-      alt=""
-      className="team-escudo"
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
 
 function rotuloTime(t) {
   if (!t) return "—";
@@ -120,7 +107,7 @@ export default function EuropaLeagueSimulator() {
             <div className="ko-leg__team ko-leg__team--home">
               <span className="team-line team-line--home" title={rotuloTime(mandante)}>
                 <span className="team-line__name">{mandante.nome}</span>
-                <Escudo nome={mandante.nome} />
+                <Escudo id={idPorNome("europa-league", mandante.nome)} nome={mandante.nome} />
               </span>
             </div>
             <div className="ko-leg__score">
@@ -148,7 +135,7 @@ export default function EuropaLeagueSimulator() {
             </div>
             <div className="ko-leg__team ko-leg__team--away">
               <span className="team-line team-line--away" title={rotuloTime(visitante)}>
-                <Escudo nome={visitante.nome} />
+                <Escudo id={idPorNome("europa-league", visitante.nome)} nome={visitante.nome} />
                 <span className="team-line__name">{visitante.nome}</span>
               </span>
             </div>
@@ -245,7 +232,7 @@ export default function EuropaLeagueSimulator() {
           <span className="ko-match__team" title={match.sideA ? rotuloTime(match.sideA) : ""}>
             {match.sideA ? (
               <span className="team-line team-line--away">
-                <Escudo nome={match.sideA.nome} />
+                <Escudo id={idPorNome("europa-league", match.sideA.nome)} nome={match.sideA.nome} />
                 <span className="team-line__name">{match.sideA.nome}</span>
               </span>
             ) : (
@@ -279,7 +266,7 @@ export default function EuropaLeagueSimulator() {
             {match.sideB ? (
               <span className="team-line team-line--home">
                 <span className="team-line__name">{match.sideB.nome}</span>
-                <Escudo nome={match.sideB.nome} />
+                <Escudo id={idPorNome("europa-league", match.sideB.nome)} nome={match.sideB.nome} />
               </span>
             ) : (
               "Aguardando fase anterior"
@@ -361,7 +348,7 @@ export default function EuropaLeagueSimulator() {
             <div className="knockout__champion">
               <span className="knockout__champion-label">Campeão</span>
               <span className="knockout__champion-name">
-                <Escudo nome={campeao.nome} />
+                <Escudo id={idPorNome("europa-league", campeao.nome)} nome={campeao.nome} />
                 {campeao.nome}
               </span>
             </div>

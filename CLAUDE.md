@@ -42,7 +42,7 @@ Padrão recorrente:
 
 1. **Dados** — times, jogos, placares oficiais, helpers de tabela/chave  
 2. **Página** — estado de placares, UI, tema  
-3. **Escudos** — `escudo*PorNome(nome)` + assets em `src/assets/`  
+3. **Escudos** — `public/escudos/{id}.webp` pelo id do registro de times (ver "Escudos")  
 4. **Tema** — bloco `.theme-*` em `App.css`  
 5. **Rota + card Home** — `App.js` + item em `COMPETICOES` de `homeCompeticoes.js` (com `regiao`/`temporada`)
 
@@ -111,10 +111,16 @@ Referência: Clausura 2026.
 
 ## Escudos
 
-- Liberta / base: [`escudos.js`](src/escudos.js)
-- Demais: `escudosCopaBrasil.js`, `escudosSulAmericana.js`, `escudosChampionsLeague.js`, `escudosClausura.js`, etc.
-- Novos times: asset em `src/assets/` + mapa no helper da competição
-- Cuidado com homônimos (ex.: “Independiente” ≠ Independiente del Valle / Medellín)
+Registro único de times + escudo por convenção (#17, Etapa 1).
+
+- **Registro**: [`src/data/times/`](src/data/times/index.js): `brasil.js`, `argentina.js`, `conmebol.js`, `uefa.js`, `selecoes.js` → `TIMES`, `getTime(id)`. 163 times (115 clubes + 48 seleções). Campos: `id`, `nome`, `curto`, `abrev?`, `pais` (FIFA), `tipo?: "selecao"`
+- **Id estável**: slug minúsculo com hífens; homônimos com sufixo de cidade/país em todos os casos (`independiente-avellaneda`, `nacional-uru`, `river-plate-arg`, `universidad-catolica-chi`); `barcelona` = FC Barcelona, `barcelona-sc` = equatoriano; seleções = slug em português (`holanda`, `rd-congo`)
+- **Arquivo**: `public/escudos/{id}.webp`, WebP 128×128 quadrado, fundo transparente. Sem `import`: URL via `escudoSrc(id)` ([`src/data/times/escudo.js`](src/data/times/escudo.js)); arquivo ausente → placeholder no `<Escudo>`
+- **Script**: `npm run escudos -- --check` (ids sem escudo / arquivos sem id; `--strict` sai com 1) · `npm run escudos -- <imagem> <id> [--sobrescrever]` converte (precisa de `sips` + `cwebp`)
+- **Adaptador temporário** (até a Etapa 4): os dados ainda usam nomes; [`adaptadorNomes.js`](src/data/times/adaptadorNomes.js) → `idPorNome(competicao, nome)`, com overrides por competição ("Barcelona" na Liberta = `barcelona-sc`; na Champions = `barcelona`). Chaves: `libertadores`, `sul-americana`, `copa-do-brasil`, `brasileirao`, `clausura`, `champions-league`, `europa-league`, `copa-do-mundo`
+- **Teste**: `src/data/times/times.test.js` garante ids únicos, que todo nome de toda competição resolve para um id e que todo id tem arquivo
+- Nesta mesma branch as páginas migram para `<Escudo id=… />`; depois disso saem os helpers `escudos*.js` (`escudosPorNome`, `escudoCopaPorNome`, …) e os originais de escudo em `src/assets/`. Logos de competição seguem em `src/assets/` importados em `homeCompeticoes.js` (até a Etapa 3)
+- Time novo / escudo novo: skill `escudos-clubes`. Cuidado com homônimos (ex.: "Independiente" ≠ Independiente del Valle / Medellín)
 
 ## Preferências do mantenedor (desta conversa)
 

@@ -1,25 +1,27 @@
 ---
 name: escudos-clubes
-description: Encontra os clubes de uma competição do SimFut que estão sem escudo, procura uma imagem boa na web, salva em src/assets/ e mapeia no helper escudo*PorNome da competição. Use quando o usuário pedir para buscar, adicionar, completar ou trocar escudos/logos/imagens dos clubes (ou seleções) de uma competição.
+description: Encontra os clubes de uma competição do SimFut que estão sem escudo, procura uma imagem boa na web, cadastra o time no registro (src/data/times/) e converte a imagem para public/escudos/{id}.webp com npm run escudos. Use quando o usuário pedir para buscar, adicionar, completar ou trocar escudos/logos/imagens dos clubes (ou seleções) de uma competição.
 ---
 
 # Escudos dos clubes
 
-Cada página mostra escudos via um helper `escudo*PorNome(nome)` que devolve o asset importado (ou `null` → placeholder). O trabalho é: descobrir quem está sem escudo, achar uma imagem boa, salvar e mapear.
+Escudo = arquivo por convenção: `public/escudos/{id}.webp` (WebP 128×128, fundo transparente), onde `id` é o id estável do time no registro único [`src/data/times/`](../../../src/data/times/index.js). Não há `import` de imagem nem helper `escudo*PorNome`: o componente `<Escudo id=… />` monta a URL com `escudoSrc(id)` e mostra placeholder se o arquivo não existir. O trabalho é: descobrir quem está sem escudo, achar uma imagem boa, cadastrar o time (se for novo) e converter.
+
+> Transição (#17): enquanto os dados das competições ainda usam nomes, as páginas resolvem nome → id com `idPorNome(competicao, nome)` de `src/data/times/adaptadorNomes.js`. Nome que não resolve = sem escudo.
 
 ## 1. Listar quem está sem escudo
 
 Da raiz do repo:
 
 ```bash
-node --no-warnings --loader ./.claude/skills/escudos-clubes/scripts/loader.mjs .claude/skills/escudos-clubes/scripts/escudos-faltando.mjs <competicao>
+npm run escudos -- --check
 ```
 
-Competições: `brasileirao`, `libertadores`, `sul-americana`, `copa-do-brasil`, `clausura`, `champions`, `mundial`. O script imprime `ok` / `FALTANDO` por clube e o arquivo do helper.
+Lista os ids do registro sem `public/escudos/{id}.webp` e arquivos em `public/escudos/` sem id. `--strict` sai com código 1 se houver pendência.
 
-Competição nova? Adicione uma entrada em `COMPETICOES` no script (helper + de onde vêm os nomes dos times) antes de seguir.
+Time que nem está no registro ainda (competição nova): cadastre-o primeiro (passo 5). O teste `src/data/times/times.test.js` acusa nome de competição que não resolve para um id.
 
-Antes de buscar na web, procure em `src/assets/` um arquivo que já seja daquele clube (às vezes existe e só falta o mapa — ex.: o clube já aparece em outra competição). Nesse caso pule para o passo 5.
+Antes de buscar na web, veja se o time já existe no registro com outro nome/grafia (às vezes só falta um override no adaptador ou o `curto` certo). Nesse caso não há imagem a buscar.
 
 ## 2. O que é uma imagem boa
 
@@ -37,9 +39,9 @@ Critérios:
 - **Tamanho**: ideal 512–1500px no menor lado; mínimo 256px. Peso até ~400 KB.
 - **Recorte justo**: o escudo ocupa quase toda a tela, pouca margem vazia.
 
-### Referências que já temos em `src/assets/`
+### Referências (originais em `src/assets/`, enquanto não forem removidos; depois, no histórico do git)
 
-Abra-as (Read) para calibrar o olho antes de escolher:
+Abra-as (Read) para calibrar o olho antes de escolher a imagem **de origem** (a conversão para 128px vem depois):
 
 Boas — siga este padrão:
 - `src/assets/palmeiras-footballlogos-org.png`: 1500×1500, fundo transparente, recorte justo, cores oficiais. **O padrão ideal.**
@@ -77,28 +79,35 @@ Cuidado com homônimos: confirme país e cidade (Independiente ≠ Independiente
 ## 4. Baixar (com permissão) e conferir
 
 1. **Antes de baixar, peça ao usuário** em uma única mensagem, listando para cada clube: nome do arquivo, URL de origem e tamanho aproximado. Só baixe depois do "sim".
-2. Baixe para uma pasta nova e vazia no scratchpad (não direto em `src/assets/`): `curl -fsSL -o "$SCRATCH/escudos/<arquivo>" "<url>"`.
+2. Baixe para uma pasta nova e vazia no scratchpad (não direto em `public/escudos/`): `curl -fsSL -o "$SCRATCH/escudos/<arquivo>" "<url>"`.
 3. Confira o tipo real: `file <arquivo>` (tem que ser PNG/WebP, não HTML de erro).
 4. Rode o `checar-imagem.py` e **abra a imagem** (Read) para ver se é mesmo o escudo certo e atual.
 5. Se reprovar (fundo, tamanho), procure outra fonte. Não tente "limpar" fundo com script sem avisar.
-6. Só então copie para `src/assets/`.
+6. Só então converta (passo 5). O original fica no scratchpad; não vai para o repo.
 
-## 5. Nomear e mapear
+## 5. Cadastrar e converter
 
-- Nome do arquivo: `<slug-do-clube>-<fonte>.png`, ex.: `velez-sarsfield-footballlogos-org.png`, `huracan-footylogos.png`. Minúsculas, hífens, sem acento.
-- Abra o helper que o script indicou e importe o asset:
-  ```js
-  import velez from "./assets/velez-sarsfield-footballlogos-org.png";
-  ```
-- Adicione no mapa com **exatamente o nome usado no módulo de dados** (ex.: `"Vélez"`, não `"Vélez Sarsfield"`). Variações de nome vão em `ALIASES` (quando o helper tiver).
-- Se o clube aparece em várias competições, mapeie no helper mais "base" que os outros reutilizam (`escudos.js` / `escudosSulAmericana.js` são reaproveitados por Clausura e outros) em vez de duplicar o import.
-- Não mexa em outros escudos que não foram pedidos.
+1. **Time novo?** Acrescente no arquivo de país/confederação em `src/data/times/` (`brasil.js`, `argentina.js`, `conmebol.js`, `uefa.js`, `selecoes.js`; país novo de outra confederação → arquivo novo importado em `index.js`):
+   ```js
+   { id: "velez-sarsfield", nome: "Vélez Sarsfield", curto: "Vélez", pais: "ARG" },
+   ```
+   - `id`: slug minúsculo com hífens, sem acento, **estável** (nunca renomeie um id existente).
+   - Homônimos levam sufixo de cidade ou país, em todos os casos: `independiente-avellaneda`, `nacional-uru`, `river-plate-arg`, `universidad-catolica-chi`. `barcelona` = FC Barcelona, `barcelona-sc` = equatoriano. Seleções: slug do nome em português (`holanda`, `rd-congo`) com `tipo: "selecao"`.
+   - `curto` = como aparece na tabela/chave; `pais` = código FIFA de 3 letras; `abrev` opcional.
+2. **Nome da competição diferente do `curto`/`nome`?** (ex.: "Santa Fé" na Liberta, "Mineiro" na Sula) → override da competição em `OVERRIDES` de `src/data/times/adaptadorNomes.js` (transitório; na config da competição a partir da Etapa 4). Nunca crie alias global.
+3. **Converter** a imagem aprovada:
+   ```bash
+   npm run escudos -- "$SCRATCH/escudos/<arquivo>.png" <id>
+   ```
+   Gera `public/escudos/<id>.webp` (lado maior 128, quadrado com transparência). Trocar escudo existente: acrescente `--sobrescrever`. Requer `sips` (macOS) e `cwebp` (`brew install webp`).
+4. Não mexa em outros escudos que não foram pedidos.
 
 ## 6. Verificar
 
-1. Rode de novo o `escudos-faltando.mjs` da competição: os clubes tratados devem aparecer como `ok`.
-2. `npm run build` sem erros (import com caminho errado quebra o build).
-3. Se o dev server estiver rodando, abra a página da competição e confira os escudos no tamanho real (tabela/chave), sobre o fundo do tema da competição.
+1. `npm run escudos -- --check`: os times tratados não aparecem mais como faltando.
+2. `CI=true npm test`: `src/data/times/times.test.js` passa (ids únicos, todo nome de competição resolve, todo time tem arquivo).
+3. Abra o `.webp` gerado (Read) para conferir recorte e transparência.
+4. Se o dev server estiver rodando, abra a página da competição e confira os escudos no tamanho real (tabela/chave), sobre o fundo do tema da competição.
 
 ## 7. Reportar
 

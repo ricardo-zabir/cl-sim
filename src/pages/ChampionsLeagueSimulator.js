@@ -9,7 +9,8 @@ import React, {
 } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
-import { escudoUCLPorNome } from "../escudosChampionsLeague";
+import Escudo from "../components/Escudo";
+import { idPorNome } from "../data/times/adaptadorNomes";
 import {
   TOTAL_RODADAS_UCL,
   PLACARES_OFICIAIS_UCL_LIGA,
@@ -34,29 +35,6 @@ import {
 
 const EMAIL_CONTATO = "ricardofonseca.zabir@hotmail.com";
 const CHAVE_PIX_TEMPLATE = "75df5998-b352-4f8b-a0c1-38bedec43b2c";
-
-function Escudo({ nome, className = "team-escudo", style }) {
-  const src = escudoUCLPorNome(nome);
-  if (!src) {
-    return (
-      <span
-        className={`${className} team-escudo--placeholder`}
-        style={style}
-        aria-hidden
-      />
-    );
-  }
-  return (
-    <img
-      src={src}
-      alt=""
-      className={className}
-      style={style}
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
 
 function fmtSg(sg) {
   if (sg > 0) return `+${sg}`;
@@ -276,7 +254,7 @@ export default function ChampionsLeagueSimulator() {
               <td className="ucl-liga-table__pos">{pos}</td>
               <td className="ucl-liga-table__time">
                 <span className="ucl-liga-table__team">
-                  <Escudo nome={row.nome} className="ucl-liga-table__escudo" />
+                  <Escudo id={idPorNome("champions-league", row.nome)} nome={row.nome} className="ucl-liga-table__escudo" />
                   <span className="ucl-liga-table__name" title={row.nome}>
                     {row.nome}
                   </span>
@@ -305,11 +283,11 @@ export default function ChampionsLeagueSimulator() {
     const { uns, seed } = slot.provisional;
     const rowPar = (a, b) => (
       <div className="chave-row chave-row--provisional">
-        <Escudo nome={a.nome} className="chave-escudo" />
+        <Escudo id={idPorNome("champions-league", a.nome)} nome={a.nome} className="chave-escudo" />
         <span className="chave-row__name" title={`${a.nome} / ${b.nome}`}>
           {a.nome} / {b.nome}
         </span>
-        <Escudo nome={b.nome} className="chave-escudo" />
+        <Escudo id={idPorNome("champions-league", b.nome)} nome={b.nome} className="chave-escudo" />
       </div>
     );
     return (
@@ -332,7 +310,7 @@ export default function ChampionsLeagueSimulator() {
               <span className="chave-row__name">Vencedor playoff</span>
             </div>
             <div className="chave-row">
-              <Escudo nome={tie.seedSide.nome} className="chave-escudo" />
+              <Escudo id={idPorNome("champions-league", tie.seedSide.nome)} nome={tie.seedSide.nome} className="chave-escudo" />
               <span className="chave-row__name">{tie.seedSide.nome}</span>
             </div>
           </article>
@@ -401,6 +379,7 @@ export default function ChampionsLeagueSimulator() {
         />
 
         <Escudo
+          id={idPorNome("champions-league", tie.sideA.nome)}
           nome={tie.sideA.nome}
           className="chave-escudo"
           style={{ gridColumn: 1, gridRow: 1 }}
@@ -413,6 +392,7 @@ export default function ChampionsLeagueSimulator() {
           {tie.sideA.nome}
         </span>
         <Escudo
+          id={idPorNome("champions-league", tie.sideB.nome)}
           nome={tie.sideB.nome}
           className="chave-escudo"
           style={{ gridColumn: 1, gridRow: 2 }}
@@ -483,7 +463,7 @@ export default function ChampionsLeagueSimulator() {
 
     const row = (time, lado) => (
       <div key={time.nome} className="chave-row">
-        <Escudo nome={time.nome} className="chave-escudo" />
+        <Escudo id={idPorNome("champions-league", time.nome)} nome={time.nome} className="chave-escudo" />
         <span className="chave-row__name" title={time.nome}>
           {time.nome}
         </span>
@@ -537,12 +517,12 @@ export default function ChampionsLeagueSimulator() {
       const pote = (a, b) => (
         <div className="ucl-po-pote">
           <span className="team-line" title={a.nome}>
-            <Escudo nome={a.nome} />
+            <Escudo id={idPorNome("champions-league", a.nome)} nome={a.nome} />
             <span className="team-line__name">{a.nome}</span>
           </span>
           <span className="ucl-po-pote__sep">/</span>
           <span className="team-line" title={b.nome}>
-            <Escudo nome={b.nome} />
+            <Escudo id={idPorNome("champions-league", b.nome)} nome={b.nome} />
             <span className="team-line__name">{b.nome}</span>
           </span>
         </div>
@@ -561,12 +541,12 @@ export default function ChampionsLeagueSimulator() {
               <span className="ucl-po-faces__label">Vencedores enfrentam</span>
               <div className="ucl-po-faces__teams">
                 <span className="team-line" title={facesPar[0].nome}>
-                  <Escudo nome={facesPar[0].nome} />
+                  <Escudo id={idPorNome("champions-league", facesPar[0].nome)} nome={facesPar[0].nome} />
                   <span className="team-line__name">{facesPar[0].nome}</span>
                 </span>
                 <span className="ucl-po-faces__dot" aria-hidden />
                 <span className="team-line" title={facesPar[1].nome}>
-                  <Escudo nome={facesPar[1].nome} />
+                  <Escudo id={idPorNome("champions-league", facesPar[1].nome)} nome={facesPar[1].nome} />
                   <span className="team-line__name">{facesPar[1].nome}</span>
                 </span>
               </div>
@@ -611,7 +591,7 @@ export default function ChampionsLeagueSimulator() {
             <div className="ko-leg__team ko-leg__team--home">
               <span className="team-line team-line--home" title={mandante.nome}>
                 <span className="team-line__name">{mandante.nome}</span>
-                <Escudo nome={mandante.nome} />
+                <Escudo id={idPorNome("champions-league", mandante.nome)} nome={mandante.nome} />
               </span>
             </div>
             <div className="ko-leg__score">
@@ -643,7 +623,7 @@ export default function ChampionsLeagueSimulator() {
             </div>
             <div className="ko-leg__team ko-leg__team--away">
               <span className="team-line team-line--away" title={visitante.nome}>
-                <Escudo nome={visitante.nome} />
+                <Escudo id={idPorNome("champions-league", visitante.nome)} nome={visitante.nome} />
                 <span className="team-line__name">{visitante.nome}</span>
               </span>
             </div>
@@ -717,7 +697,7 @@ export default function ChampionsLeagueSimulator() {
           <p className="ucl-po-faces">
             Vencedor enfrenta{" "}
             <span className="team-line" title={facesTime.nome}>
-              <Escudo nome={facesTime.nome} />
+              <Escudo id={idPorNome("champions-league", facesTime.nome)} nome={facesTime.nome} />
               <span className="team-line__name">{facesTime.nome}</span>
             </span>
           </p>
@@ -869,7 +849,7 @@ export default function ChampionsLeagueSimulator() {
                       <span className="ucl-liga-match__name" title={jogo.casa}>
                         {jogo.casa}
                       </span>
-                      <Escudo nome={jogo.casa} className="ucl-liga-match__escudo" />
+                      <Escudo id={idPorNome("champions-league", jogo.casa)} nome={jogo.casa} className="ucl-liga-match__escudo" />
                     </div>
                     <div className="ucl-liga-match__score">
                       <input
@@ -901,7 +881,7 @@ export default function ChampionsLeagueSimulator() {
                       />
                     </div>
                     <div className="ucl-liga-match__side ucl-liga-match__side--away">
-                      <Escudo nome={jogo.fora} className="ucl-liga-match__escudo" />
+                      <Escudo id={idPorNome("champions-league", jogo.fora)} nome={jogo.fora} className="ucl-liga-match__escudo" />
                       <span className="ucl-liga-match__name" title={jogo.fora}>
                         {jogo.fora}
                       </span>
@@ -995,7 +975,7 @@ export default function ChampionsLeagueSimulator() {
                     <div className="chave-campeao">
                       <span className="chave-campeao__label">Campeão</span>
                       <span className="chave-campeao__name">
-                        <Escudo nome={campeao.nome} className="chave-escudo" />
+                        <Escudo id={idPorNome("champions-league", campeao.nome)} nome={campeao.nome} className="chave-escudo" />
                         {campeao.nome}
                       </span>
                     </div>
