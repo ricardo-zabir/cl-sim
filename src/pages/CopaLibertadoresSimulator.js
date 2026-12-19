@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
-import { escudosPorNome } from "../escudos";
+import Escudo from "../components/Escudo";
+import { idPorNome } from "../data/times/adaptadorNomes";
 import {
   vencedorFinal,
   agregadoConfronto,
@@ -18,21 +19,6 @@ import {
   placarLibertaKoEhOficial,
   montarChaveamentoLibertadores,
 } from "../libertaOficialPlacares";
-
-function Escudo({ nome, className = "team-escudo", style }) {
-  const src = escudosPorNome[nome];
-  if (!src) return null;
-  return (
-    <img
-      src={src}
-      alt=""
-      className={className}
-      style={style}
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
 
 const grupos = {
   A: ["Flamengo","Estudiantes","Cusco","Independiente Medellín"],
@@ -478,6 +464,7 @@ export default function CopaLibertadoresSimulator(){
         />
 
         <Escudo
+          id={idPorNome("libertadores", tie.sideA.nome)}
           nome={tie.sideA.nome}
           className="chave-escudo"
           style={{ gridColumn: 1, gridRow: 1 }}
@@ -490,6 +477,7 @@ export default function CopaLibertadoresSimulator(){
           {tie.sideA.nome}
         </span>
         <Escudo
+          id={idPorNome("libertadores", tie.sideB.nome)}
           nome={tie.sideB.nome}
           className="chave-escudo"
           style={{ gridColumn: 1, gridRow: 2 }}
@@ -560,7 +548,7 @@ export default function CopaLibertadoresSimulator(){
 
     const row = (time, lado) => (
       <div key={time.nome} className="chave-row">
-        <Escudo nome={time.nome} className="chave-escudo" />
+        <Escudo id={idPorNome("libertadores", time.nome)} nome={time.nome} className="chave-escudo" />
         <span className="chave-row__name" title={rotuloTime(time)}>
           {time.nome}
         </span>
@@ -704,7 +692,7 @@ export default function CopaLibertadoresSimulator(){
                       <div className="match-row__team match-row__team--home" title={j.casa}>
                         <span className="team-line team-line--home">
                           <span className="team-line__name">{j.casa}</span>
-                          <Escudo nome={j.casa} />
+                          <Escudo id={idPorNome("libertadores", j.casa)} nome={j.casa} />
                         </span>
                       </div>
                       <div className="match-row__score">
@@ -734,7 +722,7 @@ export default function CopaLibertadoresSimulator(){
                       </div>
                       <div className="match-row__team match-row__team--away" title={j.fora}>
                         <span className="team-line team-line--away">
-                          <Escudo nome={j.fora} />
+                          <Escudo id={idPorNome("libertadores", j.fora)} nome={j.fora} />
                           <span className="team-line__name">{j.fora}</span>
                         </span>
                       </div>
@@ -767,7 +755,7 @@ export default function CopaLibertadoresSimulator(){
                       <tr key={t.time} className={idx < 2 ? "row-qualify" : ""}>
                         <td title={t.time}>
                           <span className="team-line team-line--table">
-                            <Escudo nome={t.time} />
+                            <Escudo id={idPorNome("libertadores", t.time)} nome={t.time} />
                             <span className="team-line__name">{t.time}</span>
                           </span>
                         </td>
@@ -871,7 +859,7 @@ export default function CopaLibertadoresSimulator(){
                       <div className="chave-campeao">
                         <span className="chave-campeao__label">Campeão</span>
                         <span className="chave-campeao__name">
-                          <Escudo nome={campeao.nome} className="chave-escudo" />
+                          <Escudo id={idPorNome("libertadores", campeao.nome)} nome={campeao.nome} className="chave-escudo" />
                           {campeao.nome}
                         </span>
                       </div>

@@ -21,7 +21,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "escudos": "node --no-warnings --loader ./scripts/lib/loader.mjs scripts/escudos.mjs"
   },
   "eslintConfig": {
     "extends": [

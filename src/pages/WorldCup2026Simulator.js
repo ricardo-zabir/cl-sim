@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
-import { escudoWC2026PorNome } from "../escudosWorldCup2026";
+import Escudo from "../components/Escudo";
+import { idPorNome } from "../data/times/adaptadorNomes";
 import {
   gruposWC2026,
   gerarJogosRoundRobin4,
@@ -18,20 +19,6 @@ import {
   vencedorJogoUnico,
 } from "../wc2026KnockoutLogic";
 import { placarKo } from "../knockoutLogic";
-
-function Escudo({ nome }) {
-  const src = escudoWC2026PorNome(nome);
-  if (!src) return null;
-  return (
-    <img
-      src={src}
-      alt=""
-      className="team-escudo"
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
 
 const grupos = gruposWC2026;
 
@@ -285,7 +272,7 @@ export default function WorldCup2026Simulator() {
           <span className="ko-match__team" title={match.sideA?.nome ?? ""}>
             {match.sideA ? (
               <span className="team-line team-line--away">
-                <Escudo nome={match.sideA.nome} />
+                <Escudo id={idPorNome("copa-do-mundo", match.sideA.nome)} nome={match.sideA.nome} />
                 <span className="team-line__name">{match.sideA.nome}</span>
               </span>
             ) : (
@@ -319,7 +306,7 @@ export default function WorldCup2026Simulator() {
             {match.sideB ? (
               <span className="team-line team-line--home">
                 <span className="team-line__name">{match.sideB.nome}</span>
-                <Escudo nome={match.sideB.nome} />
+                <Escudo id={idPorNome("copa-do-mundo", match.sideB.nome)} nome={match.sideB.nome} />
               </span>
             ) : (
               "Aguardando fase anterior"
@@ -471,7 +458,7 @@ export default function WorldCup2026Simulator() {
                       <div className="match-row__team match-row__team--home" title={j.casa}>
                         <span className="team-line team-line--home">
                           <span className="team-line__name">{j.casa}</span>
-                          <Escudo nome={j.casa} />
+                          <Escudo id={idPorNome("copa-do-mundo", j.casa)} nome={j.casa} />
                         </span>
                       </div>
                       <div className="match-row__score">
@@ -497,7 +484,7 @@ export default function WorldCup2026Simulator() {
                       </div>
                       <div className="match-row__team match-row__team--away" title={j.fora}>
                         <span className="team-line team-line--away">
-                          <Escudo nome={j.fora} />
+                          <Escudo id={idPorNome("copa-do-mundo", j.fora)} nome={j.fora} />
                           <span className="team-line__name">{j.fora}</span>
                         </span>
                       </div>
@@ -552,7 +539,7 @@ export default function WorldCup2026Simulator() {
                       <tr key={t.time} className={rowClass}>
                         <td title={t.time}>
                           <span className="team-line team-line--table">
-                            <Escudo nome={t.time} />
+                            <Escudo id={idPorNome("copa-do-mundo", t.time)} nome={t.time} />
                             <span className="team-line__name">{t.time}</span>
                           </span>
                         </td>
@@ -670,7 +657,7 @@ export default function WorldCup2026Simulator() {
                 <div className="knockout__champion">
                   <span className="knockout__champion-label">Campeão</span>
                   <span className="knockout__champion-name">
-                    <Escudo nome={campeao.nome} />
+                    <Escudo id={idPorNome("copa-do-mundo", campeao.nome)} nome={campeao.nome} />
                     {campeao.nome}
                   </span>
                 </div>

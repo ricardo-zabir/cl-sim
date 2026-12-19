@@ -1,7 +1,8 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
-import { escudoSulaPorNome } from "../escudosSulAmericana";
+import Escudo from "../components/Escudo";
+import { idPorNome } from "../data/times/adaptadorNomes";
 import {
   montarOitavasSulAmericana,
   montarChaveamentoSulAmericana,
@@ -19,21 +20,6 @@ import {
 
 const EMAIL_CONTATO = "ricardofonseca.zabir@hotmail.com";
 const CHAVE_PIX_TEMPLATE = "75df5998-b352-4f8b-a0c1-38bedec43b2c";
-
-function Escudo({ nome, style }) {
-  const src = escudoSulaPorNome(nome);
-  if (!src) return null;
-  return (
-    <img
-      src={src}
-      alt=""
-      className="chave-escudo"
-      style={style}
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
 
 function golsEquipe(placar, mandante, visitante, equipeNome) {
   if (!placar) return null;
@@ -199,7 +185,7 @@ export default function CopaSulAmericanaSimulator() {
           aria-hidden
         />
 
-        <Escudo nome={tie.sideA.nome} style={{ gridColumn: 1, gridRow: 1 }} />
+        <Escudo id={idPorNome("sul-americana", tie.sideA.nome)} nome={tie.sideA.nome} className="chave-escudo" style={{ gridColumn: 1, gridRow: 1 }} />
         <span
           className={`chave-row__name${winA ? " chave-row--winner-name" : ""}`}
           style={{ gridColumn: 2, gridRow: 1 }}
@@ -207,7 +193,7 @@ export default function CopaSulAmericanaSimulator() {
         >
           {tie.sideA.nome}
         </span>
-        <Escudo nome={tie.sideB.nome} style={{ gridColumn: 1, gridRow: 2 }} />
+        <Escudo id={idPorNome("sul-americana", tie.sideB.nome)} nome={tie.sideB.nome} className="chave-escudo" style={{ gridColumn: 1, gridRow: 2 }} />
         <span
           className={`chave-row__name${winB ? " chave-row--winner-name" : ""}`}
           style={{ gridColumn: 2, gridRow: 2 }}
@@ -276,7 +262,7 @@ export default function CopaSulAmericanaSimulator() {
 
     const row = (time, lado) => (
       <div key={time.nome} className="chave-row">
-        <Escudo nome={time.nome} />
+        <Escudo id={idPorNome("sul-americana", time.nome)} nome={time.nome} className="chave-escudo" />
         <span className="chave-row__name" title={time.nome}>
           {time.nome}
         </span>
@@ -394,7 +380,7 @@ export default function CopaSulAmericanaSimulator() {
                 <div className="chave-campeao">
                   <span className="chave-campeao__label">Campeão</span>
                   <span className="chave-campeao__name">
-                    <Escudo nome={campeao.nome} />
+                    <Escudo id={idPorNome("sul-americana", campeao.nome)} nome={campeao.nome} className="chave-escudo" />
                     {campeao.nome}
                   </span>
                 </div>

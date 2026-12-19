@@ -17,7 +17,7 @@ Divisão de trabalho quando roda pelo `/start-task` (área "Ambos"): fases 1–3
 2. Levante o estado atual: o que já foi jogado até hoje, quais confrontos já estão definidos.
 3. Escolha o **arquétipo** mais próximo (tabela no `ficha-template.md`) e abra os arquivos de referência para ver o que dá para copiar.
 4. Proponha a paleta a partir das **cores oficiais** da marca (logo/site), não de gosto pessoal. Fundo escuro como os demais temas. Confira contraste e que não colide com um tema existente.
-5. Liste os clubes com o nome que vai ser usado no código e rode o `escudos-faltando.mjs` mentalmente: quem já tem escudo em algum helper, quem falta.
+5. Liste os clubes com o nome que vai ser usado no código e confira no registro `src/data/times/` quem já existe (tem id e, em geral, `public/escudos/{id}.webp`) e quem é novo.
 6. Preencha [ficha-template.md](ficha-template.md) e mostre ao usuário.
 
 **Pare e espere o OK da ficha.** Ajustes → refaça a ficha. Se o arquétipo exige lógica nova (ex.: gol fora, terceira via de classificação, melhores terceiros), destaque isso como risco/escopo maior.
@@ -41,23 +41,26 @@ Copie o padrão do arquétipo, não invente um novo:
 ## Fase 4 — Tema, página, rota, card
 
 1. **Tema** em `src/App.css`, com comentário de cabeçalho como os outros (`/* Torneo Clausura — celeste argentino */`): copie o bloco `.theme-*` do arquétipo **inteiro** (todas as variáveis: `--bg-deep`, `--bg-card`, `--gold`, `--gold-dim`, `--gold-hover-bright`, `--border`, `--text`, `--text-muted`, `--accent-*`, `--input-bg`, `--gradient-base-*`, `--support-*`…) e troque pela paleta da ficha. Acrescente os overrides que a referência tem (`.app-title`, `.app-back-home:hover`, `.support-footer__btn:hover`, slots da chave / linhas de zona da tabela).
-2. **Página** `src/pages/<Sufixo>Simulator.js`: parta da página do arquétipo. Troque imports de dados/escudos, título, `className="app-root theme-<slug>"`, rótulos das fases. Mantenha: inputs oficiais `readOnly` + `title="Placar oficial"`, placeholder de escudo, `useDeferredValue` + restore de `scrollY` (liga), footer de apoio.
+2. **Página** `src/pages/<Sufixo>Simulator.js`: parta da página do arquétipo. Troque imports de dados, a chave do `idPorNome` dos escudos, título, `className="app-root theme-<slug>"`, rótulos das fases. Mantenha: inputs oficiais `readOnly` + `title="Placar oficial"`, placeholder de escudo, `useDeferredValue` + restore de `scrollY` (liga), footer de apoio.
 3. **Rota** em `src/App.js`.
 4. **Card** em `COMPETICOES` (`src/homeCompeticoes.js`): `id`, `to`, `logo`, `title`, `meta`, `regiao` (slug de `REGIOES`; região nova → acrescente lá) e `temporada` (`"2026"` / `"26/27"`) da ficha. Sem `to` = "em breve" (use se a página ainda não estiver pronta).
 5. Copy nativa da competição (ex.: "La Gloria Eterna", "Playoffs argentinos"); nada de slogan genérico nem clichês de UI gerada (ver `CLAUDE.md`).
 
 ## Fase 5 — Logo e escudos
 
-1. Helper `src/escudos<Sufixo>.js` com `escudo<Sufixo>PorNome(nome)`: mapa próprio + `ALIASES` + fallback para os helpers base (`escudosPorNome`, `escudoSulaPorNome`… — veja `escudosClausura.js`), para reaproveitar o que já existe.
-2. Adicione a competição em `COMPETICOES` de `.claude/skills/escudos-clubes/scripts/escudos-faltando.mjs` e rode o script.
-3. Escudos faltando e logo da competição: skill `escudos-clubes` (fontes, verificador, **permissão antes de baixar**). Logo: emblema sem wordmark quando o card for pequeno (como o da LPF).
+Escudos não têm helper nem import: são `public/escudos/{id}.webp`, pelo id do registro único `src/data/times/`.
+
+1. Times novos → cadastre no arquivo de país/confederação em `src/data/times/` (regra de id e homônimos na skill `escudos-clubes`, passo 5). Time que já existe reaproveita o id e o escudo.
+2. Transição (#17, até a Etapa 4): acrescente a chave da competição em `COMPETICOES_ADAPTADOR` de `src/data/times/adaptadorNomes.js` e os overrides de nome que não batem com `curto`/`nome` do registro; inclua os nomes da competição em `NOMES_POR_COMPETICAO` de `src/data/times/times.test.js`. A página usa `<Escudo id={idPorNome("<chave>", nome)} />`.
+3. `npm run escudos -- --check` e `CI=true npm test` para ver quem falta.
+4. Escudos faltando e logo da competição: skill `escudos-clubes` (fontes, verificador, **permissão antes de baixar**, conversão com `npm run escudos -- <arquivo> <id>`). Logo: emblema sem wordmark quando o card for pequeno (como o da LPF); por enquanto continua em `src/assets/` importado em `homeCompeticoes.js`.
 
 ## Fase 6 — Verificação e documentação
 
 1. `npm run build` sem erros.
 2. Navegador embutido (`.claude/launch.json` → `simfut-dev`): Home mostra o card; a página abre; oficiais travados; simular/editar um jogo avança a chave ou mexe na tabela; desktop e mobile (375px). Screenshot.
-3. `escudos-faltando.mjs <competicao>` → 0 faltando (ou lista justificada).
-4. `CLAUDE.md`: linha na tabela de rotas, bloco da competição na seção do arquétipo (formato, mando, zonas, tema), helper de escudos.
+3. `npm run escudos -- --check` → 0 faltando (ou lista justificada) e `CI=true npm test` passando.
+4. `CLAUDE.md`: linha na tabela de rotas, bloco da competição na seção do arquétipo (formato, mando, zonas, tema), chave do adaptador de escudos.
 5. Listas de competições do fluxo de tickets: dropdown `Competição` em `.github/ISSUE_TEMPLATE/feature.yml`, `fix.yml` e `dados.yml`; lista em `.claude/skills/new-ticket/SKILL.md`; cores na linha "Diferente dos temas existentes?" do `ficha-template.md`.
 
 ## Relatório

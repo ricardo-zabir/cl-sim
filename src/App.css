@@ -2635,6 +2635,31 @@
   border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
 }
 
+/* <Escudo>: iniciais dentro do placeholder; o tamanho vem da className do escudo. */
+.escudo-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  container-type: size;
+  user-select: none;
+}
+
+.escudo-placeholder__iniciais {
+  font-size: 0.45rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+@supports (font-size: 1cqi) {
+  .escudo-placeholder__iniciais {
+    font-size: 38cqi;
+  }
+}
+
 .ucl-liga-table__name {
   overflow: hidden;
   text-overflow: ellipsis;

@@ -1,7 +1,8 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
-import { escudoClausuraPorNome } from "../escudosClausura";
+import Escudo from "../components/Escudo";
+import { idPorNome } from "../data/times/adaptadorNomes";
 import {
   montarOitavasClausura,
   montarChaveamentoClausura,
@@ -14,29 +15,6 @@ import { vencedorFinal, placarKo } from "../knockoutLogic";
 
 const EMAIL_CONTATO = "ricardofonseca.zabir@hotmail.com";
 const CHAVE_PIX_TEMPLATE = "75df5998-b352-4f8b-a0c1-38bedec43b2c";
-
-function Escudo({ nome, style }) {
-  const src = escudoClausuraPorNome(nome);
-  if (!src) {
-    return (
-      <span
-        className="chave-escudo team-escudo--placeholder"
-        style={style}
-        aria-hidden
-      />
-    );
-  }
-  return (
-    <img
-      src={src}
-      alt=""
-      className="chave-escudo"
-      style={style}
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
 
 function chunkPares(lista) {
   const pares = [];
@@ -128,7 +106,7 @@ export default function ClausuraSimulator() {
 
     const row = (time, lado, won) => (
       <div key={time.nome} className="chave-row">
-        <Escudo nome={time.nome} />
+        <Escudo id={idPorNome("clausura", time.nome)} nome={time.nome} className="chave-escudo" />
         <span
           className={`chave-row__name${won ? " chave-row--winner-name" : ""}`}
           title={time.nome}
@@ -247,7 +225,7 @@ export default function ClausuraSimulator() {
                 <div className="chave-campeao">
                   <span className="chave-campeao__label">Campeão</span>
                   <span className="chave-campeao__name">
-                    <Escudo nome={campeao.nome} />
+                    <Escudo id={idPorNome("clausura", campeao.nome)} nome={campeao.nome} className="chave-escudo" />
                     {campeao.nome}
                   </span>
                 </div>
