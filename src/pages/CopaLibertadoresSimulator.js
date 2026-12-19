@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import "../App.css";
+import logoLibertadores from "../assets/copa-libertadores-logo.png";
 import Escudo from "../components/Escudo";
 import { idPorNome } from "../data/times/adaptadorNomes";
 import {
@@ -626,6 +627,7 @@ export default function CopaLibertadoresSimulator(){
             Mata-mata
           </button>
         </div>
+        <img className="app-header__logo" src={logoLibertadores} alt="" />
         <h1 className="app-title">Simulador Copa Libertadores 2026</h1>
         {fase === "grupos" && (
           <p className="app-subtitle">
