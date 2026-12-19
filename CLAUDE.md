@@ -26,8 +26,15 @@ UI em **português (Brasil)**. Projeto independente (footer com e-mail de feedba
 | `/europa-league` | `EuropaLeagueSimulator.js` | Existe; **não** está no hub Home |
 | `/copa-do-mundo-2026` | `WorldCup2026Simulator.js` | Existe; **não** está no hub Home |
 
-Home hoje: lista plana de cards em `COMPETICOES` ([`src/pages/Home.js`](src/pages/Home.js)).  
-Direção desejada de produto: **separar por área/região e por temporada/edição** (ex.: América do Sul / Brasil / Argentina / Europa; 2026 vs 26/27).
+Home (`/`, [`src/pages/Home.js`](src/pages/Home.js)): introdução (hero com a marca SimFut + botão "Escolher competição") e seleção por **temporada** e **região**.  
+Catálogo em [`src/homeCompeticoes.js`](src/homeCompeticoes.js): `COMPETICOES` (cada item com `regiao` + `temporada`) e `REGIOES` (ordem/rótulos).
+
+- Temporada: `"2026"` (ano-calendário) ou `"26/27"` (europeia); ordem decrescente (27/28 · 2027 · 26/27 · 2026); padrão = "Todas"
+- Região: slug de `REGIOES` (Mundo, Europa, América do Sul, Brasil, Argentina); só aparecem regiões/temporadas que têm competição
+- Agrupamento sempre por região; com temporada "Todas", cada card mostra a temporada
+- URL: `/?temporada=26-27&regiao=europa` (padrões omitidos; inválidos → "Todas"); último filtro em `sessionStorage` reaplicado ao voltar para `/`
+
+**Cadastrar competição na Home:** acrescentar um item em `COMPETICOES` com `id`, `to` (omitir ⇒ "em breve"), `logo`, `title`, `meta`, `regiao`, `temporada`. Temporada nova (ex.: `"2027"`) ou região nova aparecem sozinhas; região nova ganha rótulo/ordem ao entrar em `REGIOES`.
 
 ## Arquitetura por competição
 
@@ -37,7 +44,7 @@ Padrão recorrente:
 2. **Página** — estado de placares, UI, tema  
 3. **Escudos** — `escudo*PorNome(nome)` + assets em `src/assets/`  
 4. **Tema** — bloco `.theme-*` em `App.css`  
-5. **Rota + card Home** — `App.js` + `COMPETICOES`
+5. **Rota + card Home** — `App.js` + item em `COMPETICOES` de `homeCompeticoes.js` (com `regiao`/`temporada`)
 
 ### Liga (tabela + rodadas)
 
@@ -114,7 +121,6 @@ Referência: Clausura 2026.
 - Commits só quando pedido
 - Mudanças focadas; não refatorar temas/páginas irrelevantes
 - Dados oficiais: full lock do que já foi jogado quando possível
-- Home futura: agrupamento por **área** e **temporada** (v0/design em discussão)
 - UI copy de competição deve soar nativa da competição (evitar slogans genéricos)
 
 ## Comandos
@@ -126,7 +132,7 @@ npm run build      # produção
 
 ## Arquivos-chave
 
-- Hub: `src/pages/Home.js`, `src/App.js`
+- Hub: `src/pages/Home.js`, `src/homeCompeticoes.js`, `src/App.js`
 - Estilos/temas: `src/App.css`
 - KO compartilhado: `src/knockoutLogic.js`
 - Exemplos de dados: `src/brasileiraoSerieA2026.js`, `src/uclLiga2627.js`, `src/clausuraChaveamento.js`, `src/sulaChaveamento.js`
