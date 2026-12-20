@@ -85,7 +85,7 @@ export const TOTAL_RODADAS_UCL = 8;
 
 /**
  * Confrontos: id estável `ucl-md{rodada}-{i}`.
- * MD1–MD4 com placares oficiais; demais rodadas editáveis.
+ * MD1–MD6 com placares oficiais; demais rodadas editáveis.
  */
 export const JOGOS_UCL_LIGA = [
   // ——— Rodada 1 ———
@@ -249,7 +249,7 @@ export const JOGOS_UCL_LIGA = [
   { id: "ucl-md8-17", rodada: 8, casa: "Slovan Bratislava", fora: "Inter" },
 ];
 
-/** Placares oficiais das rodadas 1–5. */
+/** Placares oficiais das rodadas 1–6. */
 export const PLACARES_OFICIAIS_UCL_LIGA = {
   // Rodada 1
   "ucl-md1-0": { casa: 1, fora: 0 },
@@ -350,6 +350,26 @@ export const PLACARES_OFICIAIS_UCL_LIGA = {
   "ucl-md5-15": { casa: 2, fora: 1 }, // Lille 2-1 Bayern
   "ucl-md5-16": { casa: 2, fora: 2 }, // PSG 2-2 Roma
   "ucl-md5-17": { casa: 2, fora: 2 }, // Sporting 2-2 Man United
+
+  // Rodada 6
+  "ucl-md6-0": { casa: 3, fora: 2 }, // Viking 3-2 Feyenoord
+  "ucl-md6-1": { casa: 4, fora: 2 }, // Villarreal 4-2 Sabah
+  "ucl-md6-2": { casa: 3, fora: 3 }, // AEK Athens 3-3 Galatasaray
+  "ucl-md6-3": { casa: 0, fora: 0 }, // Roma 0-0 Sporting
+  "ucl-md6-4": { casa: 1, fora: 1 }, // Aston Villa 1-1 PSG
+  "ucl-md6-5": { casa: 2, fora: 1 }, // Barcelona 2-1 Man City
+  "ucl-md6-6": { casa: 3, fora: 5 }, // Bayern 3-5 Slavia Praha
+  "ucl-md6-7": { casa: 1, fora: 1 }, // Man United 1-1 RB Leipzig
+  "ucl-md6-8": { casa: 2, fora: 1 }, // Napoli 2-1 Club Brugge
+  "ucl-md6-9": { casa: 0, fora: 0 }, // Betis 0-0 Como
+  "ucl-md6-10": { casa: 0, fora: 3 }, // Slovan Bratislava 0-3 Shakhtar Donetsk
+  "ucl-md6-11": { casa: 2, fora: 4 }, // Arsenal 2-4 Real Madrid
+  "ucl-md6-12": { casa: 2, fora: 1 }, // Dortmund 2-1 Inter
+  "ucl-md6-13": { casa: 2, fora: 2 }, // LASK 2-2 Fenerbahçe
+  "ucl-md6-14": { casa: 1, fora: 2 }, // Liverpool 1-2 Porto
+  "ucl-md6-15": { casa: 1, fora: 1 }, // PSV 1-1 Atl. Madrid
+  "ucl-md6-16": { casa: 4, fora: 0 }, // Lens 4-0 Bodø/Glimt
+  "ucl-md6-17": { casa: 0, fora: 1 }, // Stuttgart 0-1 Lille
 };
 
 export function placarUclLigaEhOficial(id) {

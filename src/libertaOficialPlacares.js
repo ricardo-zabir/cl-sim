@@ -5,9 +5,10 @@ import {
 } from "./knockoutLogic";
 
 /**
- * Placares oficiais oitavas/quartas/semis Libertadores 2026.
+ * Placares oficiais oitavas/quartas/semis/final Libertadores 2026.
  * Chaves: `${tieId}-ida` / `-volta` / `-pen` ({ a, b } = sideA / sideB).
- * Final (28/11, Montevidéu): Estudiantes × Palmeiras — ainda não jogada.
+ * Final (28/11, Montevidéu): Estudiantes 0 x 1 Palmeiras — Palmeiras campeão.
+ * Final é jogo único: `f-0` → { a, b } = sideA (Estudiantes) / sideB (Palmeiras).
  */
 export const PLACARES_OFICIAIS_LIBERTA_KO = {
   // Oitavas
@@ -49,6 +50,9 @@ export const PLACARES_OFICIAIS_LIBERTA_KO = {
   "sf-1-ida": { casa: 1, fora: 2 }, // Fluminense 1 x 2 Palmeiras
   "sf-1-volta": { casa: 0, fora: 1 }, // Palmeiras 0 x 1 Fluminense
   "sf-1-pen": { a: 3, b: 5 }, // Fluminense 3 x 5 Palmeiras
+
+  // Final
+  "f-0": { a: 0, b: 1 }, // Estudiantes 0 x 1 Palmeiras
 };
 
 export function placarLibertaKoEhOficial(id) {

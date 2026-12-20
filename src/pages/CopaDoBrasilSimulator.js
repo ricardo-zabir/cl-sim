@@ -251,6 +251,8 @@ export default function CopaDoBrasilSimulator() {
     const penId = `${match.id}-pen`;
     const pen = placarKo(koPlacares, penId);
     const regTie = p.a != null && p.b != null && p.a === p.b;
+    const travado = placarCopaEhOficial(match.id);
+    const penTravado = placarCopaEhOficial(penId);
 
     if (!match.sideA || !match.sideB) {
       return (
@@ -271,9 +273,10 @@ export default function CopaDoBrasilSimulator() {
             type="text"
             inputMode="numeric"
             pattern="[0-9]*"
-            readOnly={disabled}
+            readOnly={disabled || travado}
             className="chave-score"
             placeholder="–"
+            title={travado ? "Placar oficial" : undefined}
             value={p[lado] ?? ""}
             onChange={(e) =>
               handleKoChange(match.id, lado, e.target.value.replace(/\D/g, ""))
@@ -284,7 +287,7 @@ export default function CopaDoBrasilSimulator() {
               type="text"
               inputMode="numeric"
               pattern="[0-9]*"
-              readOnly={disabled}
+              readOnly={disabled || penTravado}
               className="chave-score chave-score--pen"
               placeholder="–"
               title={`Pênaltis — ${time.nome}`}

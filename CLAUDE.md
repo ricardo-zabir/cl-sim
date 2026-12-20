@@ -61,14 +61,14 @@ Referência: Champions liga + Brasileirão.
 
 **Brasileirão 2026**
 
-- 20 times, 380 jogos; 362 oficiais (até a rodada 36 + 2 jogos da 37, em 26/11); abre na rodada 37
+- 20 times, 380 jogos; 380 oficiais (temporada completa, Flamengo campeão; atualizado em 19/12); abre na rodada 38
 - Desempate ao vivo: pts → vitórias → SG → GP → nome
 - Zonas: 1–4 Liberta · 5–6 Pré-Liberta · 7–12 Sula · 17–20 rebaixamento
 - Tema: Emerald Night (`.theme-brasileirao`)
 
 **Champions 26/27**
 
-- Fase de liga 36 times / 8 rodadas; oficiais MD1–MD5; abre na MD6
+- Fase de liga 36 times / 8 rodadas; oficiais MD1–MD6; abre na MD7
 - Depois: playoffs + mata-mata ([`uclChaveamento.js`](src/uclChaveamento.js))
 
 ### Mata-mata ida/volta

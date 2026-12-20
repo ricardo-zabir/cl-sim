@@ -55,7 +55,7 @@ export const TOTAL_RODADAS_BRA = 38;
 /**
  * Confrontos: id estável `bra-r{rodada}-{i}`.
  * Placares oficiais travados em PLACARES_OFICIAIS_BRA;
- * Oficiais até a rodada 36 + 2 jogos da 37 (atualizado em 26/11/2026).
+ * Temporada completa: 380 jogos oficiais (atualizado em 19/12/2026).
  */
 export const JOGOS_BRA = [
   // ——— Rodada 1 ———
@@ -879,9 +879,29 @@ export const PLACARES_OFICIAIS_BRA = {
   "bra-r36-8": { casa: 0, fora: 2 },
   "bra-r36-9": { casa: 1, fora: 1 },
 
-  // Rodada 37 (parcial: demais jogos ainda não disputados)
+  // Rodada 37
   "bra-r37-0": { casa: 3, fora: 0 },
   "bra-r37-1": { casa: 3, fora: 1 },
+  "bra-r37-2": { casa: 0, fora: 1 },
+  "bra-r37-3": { casa: 1, fora: 2 },
+  "bra-r37-4": { casa: 2, fora: 2 },
+  "bra-r37-5": { casa: 2, fora: 3 },
+  "bra-r37-6": { casa: 3, fora: 1 },
+  "bra-r37-7": { casa: 1, fora: 0 },
+  "bra-r37-8": { casa: 3, fora: 0 },
+  "bra-r37-9": { casa: 0, fora: 2 },
+
+  // Rodada 38
+  "bra-r38-0": { casa: 1, fora: 1 },
+  "bra-r38-1": { casa: 2, fora: 1 },
+  "bra-r38-2": { casa: 2, fora: 1 },
+  "bra-r38-3": { casa: 3, fora: 2 },
+  "bra-r38-4": { casa: 0, fora: 0 },
+  "bra-r38-5": { casa: 1, fora: 0 },
+  "bra-r38-6": { casa: 1, fora: 1 },
+  "bra-r38-7": { casa: 0, fora: 3 },
+  "bra-r38-8": { casa: 4, fora: 0 },
+  "bra-r38-9": { casa: 3, fora: 0 },
 };
 
 export function placarBraEhOficial(id) {
