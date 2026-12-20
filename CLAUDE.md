@@ -23,6 +23,7 @@ UI em **português (Brasil)**. Projeto independente (footer com e-mail de feedba
 | `/brasileirao` | `BrasileiraoSimulator.js` | Liga 38 rodadas |
 | `/clausura` | `ClausuraSimulator.js` | Playoffs AR (jogo único + pênaltis) |
 | `/champions-league` | `ChampionsLeagueSimulator.js` | Fase de liga + playoffs + mata-mata |
+| `/premier-league` | `PremierLeagueSimulator.js` | Liga 38 rodadas |
 | `/europa-league` | `EuropaLeagueSimulator.js` | Existe; **não** está no hub Home |
 | `/copa-do-mundo-2026` | `WorldCup2026Simulator.js` | Existe; **não** está no hub Home |
 
@@ -65,6 +66,13 @@ Referência: Champions liga + Brasileirão.
 - Desempate ao vivo: pts → vitórias → SG → GP → nome
 - Zonas: 1–4 Liberta · 5–6 Pré-Liberta · 7–12 Sula · 17–20 rebaixamento
 - Tema: Emerald Night (`.theme-brasileirao`)
+
+**Premier League 26/27**
+
+- Módulo [`premierLeague2627.js`](src/premierLeague2627.js): 20 times, 380 jogos (`pl-r{r}-{i}`); 155 oficiais (R1–R15 + 5 jogos da R16, até 19/12); abre na rodada 16
+- Desempate: pts → SG → GP → confronto direto entre os empatados (pts, depois gols fora) → nome
+- Zonas: 1–4 UCL · 5 UEL · 6 UECL · 18–20 rebaixamento (nota: copas e vaga extra por coeficiente podem mudar)
+- Tema: ciano sobre roxo (`.theme-premier-league`)
 
 **Champions 26/27**
 
@@ -113,11 +121,11 @@ Referência: Clausura 2026.
 
 Registro único de times + escudo por convenção (#17, Etapa 1).
 
-- **Registro**: [`src/data/times/`](src/data/times/index.js): `brasil.js`, `argentina.js`, `conmebol.js`, `uefa.js`, `selecoes.js` → `TIMES`, `getTime(id)`. 163 times (115 clubes + 48 seleções). Campos: `id`, `nome`, `curto`, `abrev?`, `pais` (FIFA), `tipo?: "selecao"`
+- **Registro**: [`src/data/times/`](src/data/times/index.js): `brasil.js`, `argentina.js`, `conmebol.js`, `uefa.js`, `selecoes.js` → `TIMES`, `getTime(id)`. 177 times (129 clubes + 48 seleções). Campos: `id`, `nome`, `curto`, `abrev?`, `pais` (FIFA), `tipo?: "selecao"`
 - **Id estável**: slug minúsculo com hífens; homônimos com sufixo de cidade/país em todos os casos (`independiente-avellaneda`, `nacional-uru`, `river-plate-arg`, `universidad-catolica-chi`); `barcelona` = FC Barcelona, `barcelona-sc` = equatoriano; seleções = slug em português (`holanda`, `rd-congo`)
 - **Arquivo**: `public/escudos/{id}.webp`, WebP 128×128 quadrado, fundo transparente. Sem `import`: URL via `escudoSrc(id)` ([`src/data/times/escudo.js`](src/data/times/escudo.js)); arquivo ausente → placeholder no `<Escudo>`
 - **Script**: `npm run escudos -- --check` (ids sem escudo / arquivos sem id; `--strict` sai com 1) · `npm run escudos -- <imagem> <id> [--sobrescrever]` converte (precisa de `sips` + `cwebp`)
-- **Adaptador temporário** (até a Etapa 4): os dados ainda usam nomes; [`adaptadorNomes.js`](src/data/times/adaptadorNomes.js) → `idPorNome(competicao, nome)`, com overrides por competição ("Barcelona" na Liberta = `barcelona-sc`; na Champions = `barcelona`). Chaves: `libertadores`, `sul-americana`, `copa-do-brasil`, `brasileirao`, `clausura`, `champions-league`, `europa-league`, `copa-do-mundo`
+- **Adaptador temporário** (até a Etapa 4): os dados ainda usam nomes; [`adaptadorNomes.js`](src/data/times/adaptadorNomes.js) → `idPorNome(competicao, nome)`, com overrides por competição ("Barcelona" na Liberta = `barcelona-sc`; na Champions = `barcelona`). Chaves: `libertadores`, `sul-americana`, `copa-do-brasil`, `brasileirao`, `clausura`, `champions-league`, `premier-league`, `europa-league`, `copa-do-mundo`
 - **Teste**: `src/data/times/times.test.js` garante ids únicos, que todo nome de toda competição resolve para um id e que todo id tem arquivo
 - Nesta mesma branch as páginas migram para `<Escudo id=… />`; depois disso saem os helpers `escudos*.js` (`escudosPorNome`, `escudoCopaPorNome`, …) e os originais de escudo em `src/assets/`. Logos de competição seguem em `src/assets/` importados em `homeCompeticoes.js` (até a Etapa 3)
 - Time novo / escudo novo: skill `escudos-clubes`. Cuidado com homônimos (ex.: "Independiente" ≠ Independiente del Valle / Medellín)

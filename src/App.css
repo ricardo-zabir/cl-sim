@@ -109,6 +109,13 @@
   --comp-on-primary: #111111;
 }
 
+/* Premier League — ciano sobre roxo-escuro */
+.theme-premier-league {
+  --comp-primary: #04f5ff;
+  --comp-secondary: #37003c;
+  --comp-on-primary: #37003c;
+}
+
 /* Copa do Mundo 2026 */
 .theme-world-cup-2026 {
   --comp-primary: #1d6fe0;
@@ -2435,6 +2442,12 @@
   flex-shrink: 0;
 }
 
+.ucl-liga__legend-note {
+  flex-basis: 100%;
+  margin: 0;
+  line-height: 1.4;
+}
+
 .ucl-liga__match-list {
   list-style: none;
   margin: 0;
@@ -2741,16 +2754,19 @@
 
 /* Zonas da tabela (ligas): padrão comum — faixa fina na posição + número na cor da zona */
 .ucl-liga-table__row--r16,
-.ucl-liga-table__row--libertadores {
+.ucl-liga-table__row--libertadores,
+.ucl-liga-table__row--ucl {
   --zona: var(--zona-1);
 }
 
 .ucl-liga-table__row--playoff,
-.ucl-liga-table__row--preLibertadores {
+.ucl-liga-table__row--preLibertadores,
+.ucl-liga-table__row--uel {
   --zona: var(--zona-2);
 }
 
-.ucl-liga-table__row--sulamericana {
+.ucl-liga-table__row--sulamericana,
+.ucl-liga-table__row--uecl {
   --zona: var(--zona-3);
 }
 
@@ -2764,16 +2780,19 @@
 }
 
 .ucl-liga__legend-item--r16::before,
-.ucl-liga__legend-item--libertadores::before {
+.ucl-liga__legend-item--libertadores::before,
+.ucl-liga__legend-item--ucl::before {
   background: var(--zona-1);
 }
 
 .ucl-liga__legend-item--playoff::before,
-.ucl-liga__legend-item--preLibertadores::before {
+.ucl-liga__legend-item--preLibertadores::before,
+.ucl-liga__legend-item--uel::before {
   background: var(--zona-2);
 }
 
-.ucl-liga__legend-item--sulamericana::before {
+.ucl-liga__legend-item--sulamericana::before,
+.ucl-liga__legend-item--uecl::before {
   background: var(--zona-3);
 }
 

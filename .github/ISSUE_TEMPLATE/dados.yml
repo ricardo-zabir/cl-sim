@@ -26,6 +26,7 @@ body:
         - Copa do Brasil
         - Clausura
         - Champions League
+        - Premier League
         - Europa League
         - Copa do Mundo 2026
     validations:

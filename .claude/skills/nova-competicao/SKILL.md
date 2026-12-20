@@ -16,7 +16,7 @@ Divisão de trabalho quando roda pelo `/start-task` (área "Ambos"): fases 1–3
 1. Leia o regulamento em fonte oficial (site da liga/confederação; Wikipédia só como apoio). Para cada regra, guarde a fonte.
 2. Levante o estado atual: o que já foi jogado até hoje, quais confrontos já estão definidos.
 3. Escolha o **arquétipo** mais próximo (tabela no `ficha-template.md`) e abra os arquivos de referência para ver o que dá para copiar.
-4. Proponha a paleta a partir das **cores oficiais** da marca (logo/site), não de gosto pessoal. Fundo escuro como os demais temas. Confira contraste e que não colide com um tema existente.
+4. Proponha a paleta a partir das **cores oficiais** da marca (logo/site), não de gosto pessoal. Base clara comum a todos; o tema escolhe primária (acento), secundária escura (cabeçalho) e cor de texto sobre a primária. Confira contraste e que não colide com um tema existente.
 5. Liste os clubes com o nome que vai ser usado no código e confira no registro `src/data/times/` quem já existe (tem id e, em geral, `public/escudos/{id}.webp`) e quem é novo.
 6. Preencha [ficha-template.md](ficha-template.md) e mostre ao usuário.
 
@@ -40,7 +40,7 @@ Copie o padrão do arquétipo, não invente um novo:
 
 ## Fase 4 — Tema, página, rota, card
 
-1. **Tema** em `src/App.css`, com comentário de cabeçalho como os outros (`/* Torneo Clausura — celeste argentino */`): copie o bloco `.theme-*` do arquétipo **inteiro** (todas as variáveis: `--bg-deep`, `--bg-card`, `--gold`, `--gold-dim`, `--gold-hover-bright`, `--border`, `--text`, `--text-muted`, `--accent-*`, `--input-bg`, `--gradient-base-*`, `--support-*`…) e troque pela paleta da ficha. Acrescente os overrides que a referência tem (`.app-title`, `.app-back-home:hover`, `.support-footer__btn:hover`, slots da chave / linhas de zona da tabela).
+1. **Tema** em `src/App.css`, com comentário de cabeçalho como os outros (`/* Torneo Clausura — celeste argentino */`): um bloco `.theme-<slug>` com as 3 variáveis da ficha (`--comp-primary`, `--comp-secondary`, `--comp-on-primary`), no modelo dos demais (pós-#18). Zonas de tabela novas reaproveitam `--zona-1..4` nos seletores `.ucl-liga-table__row--*` / `.ucl-liga__legend-item--*`.
 2. **Página** `src/pages/<Sufixo>Simulator.js`: parta da página do arquétipo. Troque imports de dados, a chave do `idPorNome` dos escudos, título, `className="app-root theme-<slug>"`, rótulos das fases. Mantenha: inputs oficiais `readOnly` + `title="Placar oficial"`, placeholder de escudo, `useDeferredValue` + restore de `scrollY` (liga), footer de apoio.
 3. **Rota** em `src/App.js`.
 4. **Card** em `COMPETICOES` (`src/homeCompeticoes.js`): `id`, `to`, `logo`, `title`, `meta`, `regiao` (slug de `REGIOES`; região nova → acrescente lá) e `temporada` (`"2026"` / `"26/27"`) da ficha. Sem `to` = "em breve" (use se a página ainda não estiver pronta).
