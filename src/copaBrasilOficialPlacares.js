@@ -1,7 +1,8 @@
 /**
- * Placares oficiais oitavas/quartas/semis Copa do Brasil 2026.
+ * Placares oficiais oitavas/quartas/semis/final Copa do Brasil 2026.
  * Chaves: `${tieId}-ida` / `-volta` (casa/fora = mandante/visitante) e `-pen` ({ a, b } = sideA/sideB).
- * Final (06/12, Mané Garrincha): Grêmio × Palmeiras — ainda não jogada.
+ * Final (06/12, Mané Garrincha): Grêmio 1 x 2 Palmeiras — Palmeiras campeão.
+ * Final é jogo único: `cdb-f-0` → { a, b } = sideA (Grêmio) / sideB (Palmeiras).
  */
 export const PLACARES_OFICIAIS_COPA = {
   // Oitavas
@@ -38,6 +39,9 @@ export const PLACARES_OFICIAIS_COPA = {
   "cdb-sf-1-ida": { casa: 1, fora: 0 }, // Palmeiras 1 x 0 Vasco
   "cdb-sf-1-volta": { casa: 2, fora: 1 }, // Vasco 2 x 1 Palmeiras
   "cdb-sf-1-pen": { a: 5, b: 4 }, // Palmeiras 5 x 4 Vasco
+
+  // Final
+  "cdb-f-0": { a: 1, b: 2 }, // Grêmio 1 x 2 Palmeiras
 };
 
 export function placarCopaEhOficial(id) {
