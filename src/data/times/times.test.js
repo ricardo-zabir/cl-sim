@@ -5,6 +5,7 @@ import { COMPETICOES_ADAPTADOR, idPorNome } from "./adaptadorNomes";
 import { escudoSrc } from "./escudo";
 import { TIMES_BRA } from "../../brasileiraoSerieA2026";
 import { TIMES_UCL_LIGA } from "../../uclLiga2627";
+import { TIMES_PL } from "../../premierLeague2627";
 import { CONFRONTOS_QUARTAS_UCL } from "../../championsLeagueQuartas";
 import { CONFRONTOS_SEMIFINAIS_UEL } from "../../europaLeagueSemifinais";
 import { CONFRONTOS_OITAVAS_SULA } from "../../sulaChaveamento";
@@ -39,6 +40,7 @@ const NOMES_POR_COMPETICAO = {
   "champions-league": [...TIMES_UCL_LIGA, ...nomesDosPares(CONFRONTOS_QUARTAS_UCL)],
   "europa-league": nomesDosPares(CONFRONTOS_SEMIFINAIS_UEL),
   "copa-do-mundo": Object.values(gruposWC2026).flat(),
+  "premier-league": TIMES_PL,
 };
 
 describe("registro de times", () => {

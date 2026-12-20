@@ -48,9 +48,9 @@ Escolha o mais próximo e diga o que muda:
 ## Identidade visual
 
 - Cores oficiais da marca (do logo/site): …
-- Paleta proposta para `.theme-<slug>`: fundo `--bg-deep` …, card `--bg-card` …, destaque `--gold` …, texto `--text` …
-- Contraste: texto sobre fundo ≥ 4.5:1; destaque sobre fundo ≥ 3:1
-- Diferente dos temas existentes? (destaque `--gold` / fundo `--bg-deep`): Libertadores `#d4af37`/`#0a1628` · Sula `#d9f000`/`#101418` · Copa do Brasil `#d9b84f`/`#081b15` · Champions `#6b9fff`/`#050b1a` · Europa League `#ff5a00`/`#0b0b0b` · Brasileirão `#f5d547`/`#091e24` · Clausura `#74c0fc`/`#0b1524` — confira em `src/App.css`, pode ter mudado
+- Paleta proposta para `.theme-<slug>` (base clara comum; o tema define só 3 variáveis): `--comp-primary` … (acento/preenchimento), `--comp-secondary` … (cabeçalho, escuro), `--comp-on-primary` … (texto sobre a primária)
+- Contraste: `--comp-on-primary` sobre `--comp-primary` ≥ 4.5:1; branco sobre `--comp-secondary` ≥ 4.5:1
+- Diferente dos temas existentes? (primária / secundária): Libertadores `#d4af37`/`#0b1f3a` · Sula `#d9f000`/`#12171c` · Copa do Brasil `#d9b84f`/`#0f5c36` · Brasileirão `#f5d547`/`#0e4d45` · Clausura `#74c0fc`/`#0b2a4a` · Champions `#2f5bff`/`#0a1f44` · Europa League `#ff5a00`/`#111111` · Premier League `#04f5ff`/`#37003c` · Copa do Mundo `#1d6fe0`/`#0b1f3b` — confira em `src/App.css`, pode ter mudado
 - Logo da competição: fonte candidata …
 
 ## Clubes

@@ -13,6 +13,7 @@ Placares oficiais são JS estático: entram num mapa `PLACARES_OFICIAIS_*`, vira
 |---|---|---|---|
 | Brasileirão 2026 | `src/brasileiraoSerieA2026.js` | `PLACARES_OFICIAIS_BRA` / `placarBraEhOficial` | `bra-r{rodada}-{i}` (ver `JOGOS_BRA`) |
 | Champions 26/27 — liga | `src/uclLiga2627.js` | `PLACARES_OFICIAIS_UCL_LIGA` / `placarUclLigaEhOficial` | `ucl-md{rodada}-{i}` (ver `JOGOS_UCL_LIGA`) |
+| Premier League 26/27 | `src/premierLeague2627.js` | `PLACARES_OFICIAIS_PL` / `placarPlEhOficial` | `pl-r{rodada}-{i}` (ver `JOGOS_PL`) |
 | Libertadores — grupos | `src/libertaOficialGrupos.js` | `PLACARES_OFICIAIS_GRUPOS` / `placarGrupoEhOficial` | `{grupo}-{0..11}` (ordem de `gerarJogos` na página) |
 | Libertadores — KO | `src/libertaOficialPlacares.js` | `PLACARES_OFICIAIS_LIBERTA_KO` | `r16-N` / `qf-N` / `sf-N` / `f-0` |
 | Sul-Americana | `src/sulaOficialPlacares.js` | `PLACARES_OFICIAIS_SULA` | `sula-r16-N` / `sula-qf-N` / `sula-sf-N` / `sula-f-0` |

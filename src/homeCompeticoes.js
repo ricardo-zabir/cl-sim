@@ -4,6 +4,7 @@ import logoCopaBrasil from "./assets/CopaDoBrasil.png";
 import logoChampionsLeague from "./assets/Logo_UEFA_Champions_League.png";
 import logoBrasileirao from "./assets/brasileirao-serie-a-2022.png";
 import logoClausura from "./assets/lpf-logo-wikimedia.png";
+import logoPremierLeague from "./assets/premier-league-logo.png";
 
 /**
  * Catálogo do hub (Home).
@@ -63,6 +64,15 @@ export const COMPETICOES = [
     logo: logoChampionsLeague,
     title: "Champions League 26/27",
     meta: "The Beautiful Game",
+    regiao: "europa",
+    temporada: "26/27",
+  },
+  {
+    id: "premier-league",
+    to: "/premier-league",
+    logo: logoPremierLeague,
+    title: "Premier League 26/27",
+    meta: "A elite do futebol inglês",
     regiao: "europa",
     temporada: "26/27",
   },
