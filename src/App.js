@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import Home from "./pages/Home";
 import CopaLibertadoresSimulator from "./pages/CopaLibertadoresSimulator";
+import CopaLibertadores2027Simulator from "./pages/CopaLibertadores2027Simulator";
 import CopaSulAmericanaSimulator from "./pages/CopaSulAmericanaSimulator";
 import CopaDoBrasilSimulator from "./pages/CopaDoBrasilSimulator";
 import ChampionsLeagueSimulator from "./pages/ChampionsLeagueSimulator";
@@ -21,6 +22,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/copa-libertadores" element={<CopaLibertadoresSimulator />} />
+        <Route path="/copa-libertadores-2027" element={<CopaLibertadores2027Simulator />} />
         <Route path="/copa-sul-americana" element={<CopaSulAmericanaSimulator />} />
         <Route path="/copa-do-brasil" element={<CopaDoBrasilSimulator />} />
         <Route path="/brasileirao" element={<BrasileiraoSimulator />} />

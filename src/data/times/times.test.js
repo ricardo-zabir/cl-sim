@@ -14,6 +14,7 @@ import { CONFRONTOS_QUINTA_FASE } from "../../copaBrasilQuintaFase";
 import { CAMPANHA_CLAUSURA, CONFRONTOS_OITAVAS_CLAUSURA } from "../../clausuraChaveamento";
 import { OITAVAS_OFICIAIS_2026 } from "../../libertaOficialOitavas";
 import { gruposWC2026 } from "../../wc2026Grupos";
+import { nomesLiberta2027, POTES_2027, slotFase3 } from "../../liberta2027";
 
 const SRC = path.resolve(__dirname, "../..");
 const PASTA_ESCUDOS = path.resolve(SRC, "../public/escudos");
@@ -41,6 +42,10 @@ const NOMES_POR_COMPETICAO = {
   "europa-league": nomesDosPares(CONFRONTOS_SEMIFINAIS_UEL),
   "copa-do-mundo": Object.values(gruposWC2026).flat(),
   "premier-league": TIMES_PL,
+  "libertadores-2027": [
+    ...nomesLiberta2027(),
+    ...POTES_2027.flat().filter((nome) => !slotFase3(nome)),
+  ],
 };
 
 describe("registro de times", () => {
