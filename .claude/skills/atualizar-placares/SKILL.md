@@ -16,6 +16,7 @@ Placares oficiais são JS estático: entram num mapa `PLACARES_OFICIAIS_*`, vira
 | Premier League 26/27 | `src/premierLeague2627.js` | `PLACARES_OFICIAIS_PL` / `placarPlEhOficial` | `pl-r{rodada}-{i}` (ver `JOGOS_PL`) |
 | Libertadores — grupos | `src/libertaOficialGrupos.js` | `PLACARES_OFICIAIS_GRUPOS` / `placarGrupoEhOficial` | `{grupo}-{0..11}` (ordem de `gerarJogos` na página) |
 | Libertadores — KO | `src/libertaOficialPlacares.js` | `PLACARES_OFICIAIS_LIBERTA_KO` | `r16-N` / `qf-N` / `sf-N` / `f-0` |
+| Libertadores 2027 | `src/liberta2027OficialPlacares.js` | `PLACARES_OFICIAIS_LIB27_PRELIM` / `_GRUPOS` / `_KO` (+ `placarLib27*EhOficial`) | preliminares `lib27-f1-N` / `lib27-f2-N` / `lib27-f3-N` (ver `PRELIM_F*` em `src/liberta2027.js`; volta na casa do mais bem ranqueado); grupos `lib27-{grupo}-{0..11}`; KO `r16-N` / `qf-N` / `sf-N` / `f-0` |
 | Sul-Americana | `src/sulaOficialPlacares.js` | `PLACARES_OFICIAIS_SULA` | `sula-r16-N` / `sula-qf-N` / `sula-sf-N` / `sula-f-0` |
 | Copa do Brasil | `src/copaBrasilOficialPlacares.js` | `PLACARES_OFICIAIS_COPA` | `cdb-r16-N` / `cdb-qf-N` / `cdb-sf-N` / `cdb-f-0` |
 | Clausura 2026 | `src/clausuraOficialPlacares.js` | `PLACARES_OFICIAIS_CLAUSURA` | `cla-r16-N` / `cla-qf-N` / `cla-sf-N` / `cla-f-0` |

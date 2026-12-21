@@ -2864,3 +2864,400 @@
     margin: 0 auto;
   }
 }
+
+/* ——— Libertadores 2027: chave da Pré-Libertadores e potes do sorteio ——— */
+.prelim {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 120rem;
+  margin: 0 auto;
+}
+
+.prelim__fase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--comp-secondary);
+}
+
+.prelim__fase-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--comp-secondary);
+}
+
+.prelim__fase-nota {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.prelim__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.prelim__tie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.prelim__tie-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prelim__tie-rotulo {
+  color: var(--comp-secondary);
+}
+
+.prelim__tie-legs {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.chave-row__name--pendente,
+.pote__pendente {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sorteio-grupos {
+  max-width: 120rem;
+  margin: 0 auto;
+}
+
+.sorteio-grupos .knockout__hint,
+.knockout__actions:has(+ .groups-grid) .knockout__hint {
+  max-width: 32rem;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.potes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .potes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .potes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pote {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.pote__title {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-secondary);
+  background: var(--comp-secondary);
+}
+
+.pote__list {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  list-style: none;
+}
+
+.pote__item {
+  padding: var(--space-2) 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pote__item + .pote__item {
+  border-top: 1px solid var(--border);
+}
+
+.pote__item .team-line__name {
+  text-overflow: ellipsis;
+}
+
+/* Libertadores 2027: sorteio dos grupos, pote a pote */
+.sorteio-aviso {
+  max-width: 120rem;
+  margin: 0 auto var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--zona-3);
+  border-radius: var(--radius);
+}
+
+.sorteio-bloqueado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
+
+.sorteio-bloqueado__texto {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--comp-secondary);
+}
+
+.sorteio__recomecar {
+  font-family: var(--font);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  padding: var(--space-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.sorteio__recomecar:hover {
+  color: var(--comp-secondary);
+}
+
+.sorteio__ultimo {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.sorteio__ultimo strong {
+  color: var(--comp-secondary);
+}
+
+.sorteio__pote {
+  margin-bottom: var(--space-4);
+  background: var(--bg-card);
+  border: 1px solid var(--comp-secondary);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.sorteio__pote-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-secondary);
+  background: var(--comp-secondary);
+}
+
+.sorteio__pote-conta {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: color-mix(in srgb, var(--on-secondary) 82%, var(--comp-secondary));
+}
+
+.sorteio__bolinhas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  list-style: none;
+}
+
+.sorteio__bolinha {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+
+.sorteio__bolinha-nome,
+.sorteio__slot-nome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sorteio__grupos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .sorteio__grupos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sorteio__grupo {
+  min-width: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.sorteio__grupo-title {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--comp-secondary);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.sorteio__slots {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  list-style: none;
+}
+
+.sorteio__slot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 28px;
+  padding: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  border-left: 3px solid transparent;
+}
+
+.sorteio__slot + .sorteio__slot {
+  border-top: 1px solid var(--border);
+}
+
+.sorteio__slot--vazio {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.sorteio__slot--recente {
+  background: var(--bg-subtle);
+  border-left-color: var(--comp-secondary);
+}
+
+@media (max-width: 640px) {
+  .sorteio__grupos .team-escudo {
+    flex-shrink: 0;
+  }
+
+  .sorteio__slot,
+  .sorteio__bolinha {
+    font-size: var(--fs-xs);
+  }
+}
+
+.sorteio__bolinhas > li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+button.sorteio__bolinha {
+  font-family: var(--font);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+button.sorteio__bolinha:hover {
+  border-color: var(--comp-secondary);
+  background: var(--bg-card);
+}
+
+button.sorteio__bolinha:focus-visible,
+.sorteio__recomecar:focus-visible {
+  outline: 2px solid var(--comp-secondary);
+  outline-offset: 2px;
+}
+
+.sorteio__recomecar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.sorteio__slot-pote {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-left: var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sorteio__fim {
+  margin-bottom: var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-1);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--comp-secondary);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.sorteio__fim-texto {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--comp-secondary);
+}
+
+.sorteio__fim .knockout__actions {
+  margin-bottom: var(--space-3);
+}

@@ -17,7 +17,8 @@ UI em **português (Brasil)**. Projeto independente (footer com e-mail de feedba
 | Rota | Página | Tipo |
 |------|--------|------|
 | `/` | `Home.js` | Hub de competições |
-| `/copa-libertadores` | `CopaLibertadoresSimulator.js` | Grupos + mata-mata (ida/volta) |
+| `/copa-libertadores` | `CopaLibertadoresSimulator.js` | Grupos + mata-mata (ida/volta) — edição 2026 |
+| `/copa-libertadores-2027` | `CopaLibertadores2027Simulator.js` | Pré-Libertadores + grupos (sorteio) + mata-mata |
 | `/copa-sul-americana` | `CopaSulAmericanaSimulator.js` | Mata-mata fixo (ida/volta) |
 | `/copa-do-brasil` | `CopaDoBrasilSimulator.js` | Mata-mata fixo (ida/volta) |
 | `/brasileirao` | `BrasileiraoSimulator.js` | Liga 38 rodadas |
@@ -90,6 +91,15 @@ Referência: Sul-Americana / Copa do Brasil / Libertadores KO.
 - Final costuma ser `tipo: "unica"` com `{ a, b }` (+ pens se empatar)
 - Prefixos de id: `sula-`, `cdb-`, Liberta KO `r16-` / `qf-` / `sf-` / `f-0`
 
+**Libertadores 2027**
+
+- Dados em [`liberta2027.js`](src/liberta2027.js); oficiais em `liberta2027OficialPlacares.js` (vazios: 1º jogo em 03/02/2027)
+- 47 clubes: 28 direto nos grupos, 6 na Fase 1, 13 na Fase 2. Preliminares F1 (3) → F2 (8) → F3 (4, cuadro C1×C8, C2×C7, C3×C6, C4×C5) com ids `lib27-f1-*`/`lib27-f2-*`/`lib27-f3-*`; agregado + pênaltis, sem gol fora
+- Mando nas preliminares (Manual de Clubes 2026, 2.2.1): F1 e F3 → melhor no `RANKING_CONMEBOL_2027` faz a volta; F2 → lado `a` manda a ida (vencedores da F1 sempre mandam a ida). Campo `mando` (`"ranking"`/`"a"`) em cada confronto
+- Grupos: travados até a Pré acabar (`preliminaresConcluidas2027` / `resolverPotes2027`). Sorteio interativo pote 1 → 4, bolinha a bolinha, aleatória ou escolhida pelo usuário, com reverter e confirmação ("Avançar") antes dos jogos (`estadoInicialSorteio2027`, `sortearProximo2027`, `sortearTime2027`, `desfazerUltimo2027`, `sortearPoteAtual2027`, `sortearTudo2027`, `gruposDoSorteio2027`): cada time vai ao 1º grupo A→H válido (um por pote, sem país repetido salvo vencedores da F3, checagem de viabilidade); campeão 2026 em A1. Após o sorteio oficial (17/03/2027) → preencher `GRUPOS_OFICIAIS_2027`. Ids de grupo `lib27-{G}-{i}`
+- KO: `sortearOitavas` + `montarChaveamento` genéricos, ids sem prefixo (estado separado da 2026)
+- Tema: reaproveita `.theme-libertadores`
+
 ### Mata-mata jogo único
 
 Referência: Clausura 2026.
@@ -121,11 +131,11 @@ Referência: Clausura 2026.
 
 Registro único de times + escudo por convenção (#17, Etapa 1).
 
-- **Registro**: [`src/data/times/`](src/data/times/index.js): `brasil.js`, `argentina.js`, `conmebol.js`, `uefa.js`, `selecoes.js` → `TIMES`, `getTime(id)`. 177 times (129 clubes + 48 seleções). Campos: `id`, `nome`, `curto`, `abrev?`, `pais` (FIFA), `tipo?: "selecao"`
+- **Registro**: [`src/data/times/`](src/data/times/index.js): `brasil.js`, `argentina.js`, `conmebol.js`, `uefa.js`, `selecoes.js` → `TIMES`, `getTime(id)`. 194 times (146 clubes + 48 seleções). Campos: `id`, `nome`, `curto`, `abrev?`, `pais` (FIFA), `tipo?: "selecao"`
 - **Id estável**: slug minúsculo com hífens; homônimos com sufixo de cidade/país em todos os casos (`independiente-avellaneda`, `nacional-uru`, `river-plate-arg`, `universidad-catolica-chi`); `barcelona` = FC Barcelona, `barcelona-sc` = equatoriano; seleções = slug em português (`holanda`, `rd-congo`)
 - **Arquivo**: `public/escudos/{id}.webp`, WebP 128×128 quadrado, fundo transparente. Sem `import`: URL via `escudoSrc(id)` ([`src/data/times/escudo.js`](src/data/times/escudo.js)); arquivo ausente → placeholder no `<Escudo>`
 - **Script**: `npm run escudos -- --check` (ids sem escudo / arquivos sem id; `--strict` sai com 1) · `npm run escudos -- <imagem> <id> [--sobrescrever]` converte (precisa de `sips` + `cwebp`)
-- **Adaptador temporário** (até a Etapa 4): os dados ainda usam nomes; [`adaptadorNomes.js`](src/data/times/adaptadorNomes.js) → `idPorNome(competicao, nome)`, com overrides por competição ("Barcelona" na Liberta = `barcelona-sc`; na Champions = `barcelona`). Chaves: `libertadores`, `sul-americana`, `copa-do-brasil`, `brasileirao`, `clausura`, `champions-league`, `premier-league`, `europa-league`, `copa-do-mundo`
+- **Adaptador temporário** (até a Etapa 4): os dados ainda usam nomes; [`adaptadorNomes.js`](src/data/times/adaptadorNomes.js) → `idPorNome(competicao, nome)`, com overrides por competição ("Barcelona" na Liberta = `barcelona-sc`; na Champions = `barcelona`). Chaves: `libertadores`, `libertadores-2027`, `sul-americana`, `copa-do-brasil`, `brasileirao`, `clausura`, `champions-league`, `premier-league`, `europa-league`, `copa-do-mundo`
 - **Teste**: `src/data/times/times.test.js` garante ids únicos, que todo nome de toda competição resolve para um id e que todo id tem arquivo
 - Nesta mesma branch as páginas migram para `<Escudo id=… />`; depois disso saem os helpers `escudos*.js` (`escudosPorNome`, `escudoCopaPorNome`, …) e os originais de escudo em `src/assets/`. Logos de competição seguem em `src/assets/` importados em `homeCompeticoes.js` (até a Etapa 3)
 - Time novo / escudo novo: skill `escudos-clubes`. Cuidado com homônimos (ex.: "Independiente" ≠ Independiente del Valle / Medellín)

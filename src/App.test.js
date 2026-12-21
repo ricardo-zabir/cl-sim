@@ -4,9 +4,13 @@ import App from './App';
 test('renders home with competitions list', () => {
   render(<App />);
   expect(screen.getByText(/SimFut/i)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: /Copa Libertadores/i })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: /Copa Libertadores 2026/i })).toHaveAttribute(
     'href',
     '/copa-libertadores'
+  );
+  expect(screen.getByRole('link', { name: /Copa Libertadores 2027/i })).toHaveAttribute(
+    'href',
+    '/copa-libertadores-2027'
   );
   expect(screen.getByRole('link', { name: /Copa Sul-Americana/i })).toHaveAttribute(
     'href',
