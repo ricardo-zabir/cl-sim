@@ -50,7 +50,7 @@ Escolha o mais próximo e diga o que muda:
 - Cores oficiais da marca (do logo/site): …
 - Paleta proposta para `.theme-<slug>` (base clara comum; o tema define só 3 variáveis): `--comp-primary` … (acento/preenchimento), `--comp-secondary` … (cabeçalho, escuro), `--comp-on-primary` … (texto sobre a primária)
 - Contraste: `--comp-on-primary` sobre `--comp-primary` ≥ 4.5:1; branco sobre `--comp-secondary` ≥ 4.5:1
-- Diferente dos temas existentes? (primária / secundária): Libertadores `#d4af37`/`#0b1f3a` · Sula `#d9f000`/`#12171c` · Copa do Brasil `#d9b84f`/`#0f5c36` · Brasileirão `#f5d547`/`#0e4d45` · Clausura `#74c0fc`/`#0b2a4a` · Champions `#2f5bff`/`#0a1f44` · Europa League `#ff5a00`/`#111111` · Premier League `#04f5ff`/`#37003c` · Copa do Mundo `#1d6fe0`/`#0b1f3b` — confira em `src/App.css`, pode ter mudado
+- Diferente dos temas existentes? (primária / secundária): Libertadores `#d4af37`/`#0b1f3a` · Sula `#d9f000`/`#12171c` · Copa do Brasil `#d9b84f`/`#0f5c36` · Brasileirão `#f5d547`/`#0e4d45` · Clausura `#74c0fc`/`#0b2a4a` · Gauchão `#c8102e`/`#0c2a1f` · Champions `#2f5bff`/`#0a1f44` · Europa League `#ff5a00`/`#111111` · Premier League `#04f5ff`/`#37003c` · Copa do Mundo `#1d6fe0`/`#0b1f3b` — confira em `src/App.css`, pode ter mudado
 - Logo da competição: fonte candidata …
 
 ## Clubes

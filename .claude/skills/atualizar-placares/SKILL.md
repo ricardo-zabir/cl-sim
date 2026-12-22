@@ -20,6 +20,7 @@ Placares oficiais são JS estático: entram num mapa `PLACARES_OFICIAIS_*`, vira
 | Sul-Americana | `src/sulaOficialPlacares.js` | `PLACARES_OFICIAIS_SULA` | `sula-r16-N` / `sula-qf-N` / `sula-sf-N` / `sula-f-0` |
 | Copa do Brasil | `src/copaBrasilOficialPlacares.js` | `PLACARES_OFICIAIS_COPA` | `cdb-r16-N` / `cdb-qf-N` / `cdb-sf-N` / `cdb-f-0` |
 | Clausura 2026 | `src/clausuraOficialPlacares.js` | `PLACARES_OFICIAIS_CLAUSURA` | `cla-r16-N` / `cla-qf-N` / `cla-sf-N` / `cla-f-0` |
+| Gauchão 2027 | `src/gauchao2027.js` | `PLACARES_OFICIAIS_GAU` / `placarGauEhOficial` | Classificatória `gau-r{rodada}-{i}` `{ casa, fora }` (ver `JOGOS_GAU`); quartas `gau-qf-N` `{ a, b }` (a = mandante = 1º/2º do grupo) + `-pen`; semis `gau-sf-N`, final `gau-f-0`, Farroupilha `gau-tf-sf-N` / `gau-tf-f-0` com `-ida`/`-volta` `{ casa, fora }` + `-pen` `{ a, b }` (confira `ida.mandante` em `montarChaveGau`: volta na casa da melhor campanha); Quadrangular `gau-q-r{rodada}-{0,1}` (slots em `JOGOS_QUADRANGULAR_GAU`) |
 
 Se a competição não estiver aqui (ex.: Europa League, Copa do Mundo), leia o módulo de dados e a página antes de assumir o formato, e atualize esta tabela.
 

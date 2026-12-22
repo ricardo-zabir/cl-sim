@@ -13,6 +13,7 @@ import ClausuraSimulator from "./pages/ClausuraSimulator";
 import EuropaLeagueSimulator from "./pages/EuropaLeagueSimulator";
 import PremierLeagueSimulator from "./pages/PremierLeagueSimulator";
 import WorldCup2026Simulator from "./pages/WorldCup2026Simulator";
+import Gauchao2027Simulator from "./pages/Gauchao2027Simulator";
 import ScrollToTop from "./components/ScrollToTop";
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/premier-league" element={<PremierLeagueSimulator />} />
         <Route path="/europa-league" element={<EuropaLeagueSimulator />} />
         <Route path="/copa-do-mundo-2026" element={<WorldCup2026Simulator />} />
+        <Route path="/gauchao-2027" element={<Gauchao2027Simulator />} />
       </Routes>
       <Analytics />
       <SpeedInsights />

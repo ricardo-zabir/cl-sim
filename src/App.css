@@ -116,6 +116,13 @@
   --comp-on-primary: #37003c;
 }
 
+/* Gauchão — vermelho farroupilha sobre verde-mate escuro */
+.theme-gauchao {
+  --comp-primary: #c8102e;
+  --comp-secondary: #0c2a1f;
+  --comp-on-primary: #ffffff;
+}
+
 /* Copa do Mundo 2026 */
 .theme-world-cup-2026 {
   --comp-primary: #1d6fe0;
@@ -2755,7 +2762,8 @@
 /* Zonas da tabela (ligas): padrão comum — faixa fina na posição + número na cor da zona */
 .ucl-liga-table__row--r16,
 .ucl-liga-table__row--libertadores,
-.ucl-liga-table__row--ucl {
+.ucl-liga-table__row--ucl,
+.ucl-liga-table__row--quartas {
   --zona: var(--zona-1);
 }
 
@@ -2766,7 +2774,8 @@
 }
 
 .ucl-liga-table__row--sulamericana,
-.ucl-liga-table__row--uecl {
+.ucl-liga-table__row--uecl,
+.ucl-liga-table__row--quadrangular {
   --zona: var(--zona-3);
 }
 
@@ -2781,7 +2790,8 @@
 
 .ucl-liga__legend-item--r16::before,
 .ucl-liga__legend-item--libertadores::before,
-.ucl-liga__legend-item--ucl::before {
+.ucl-liga__legend-item--ucl::before,
+.ucl-liga__legend-item--quartas::before {
   background: var(--zona-1);
 }
 
@@ -2792,7 +2802,8 @@
 }
 
 .ucl-liga__legend-item--sulamericana::before,
-.ucl-liga__legend-item--uecl::before {
+.ucl-liga__legend-item--uecl::before,
+.ucl-liga__legend-item--quadrangular::before {
   background: var(--zona-3);
 }
 
@@ -3260,4 +3271,75 @@ button.sorteio__bolinha:focus-visible,
 
 .sorteio__fim .knockout__actions {
   margin-bottom: var(--space-3);
+}
+
+/* ——— Gauchão 2027 ——— */
+/* logo provisória é um wordmark horizontal (655×220): caixa mais larga no cabeçalho */
+.theme-gauchao .app-header__logo {
+  width: 104px;
+}
+
+.gau-grupo__title {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--liga-subhead-h);
+  margin: 0;
+  padding: 0 var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-secondary);
+  background: var(--comp-secondary);
+}
+
+.gau-rodada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.1;
+}
+
+.gau-rodada__data {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.ucl-liga__tables.gau-tables--uma {
+  grid-template-columns: 1fr;
+}
+
+/* Mata-mata: 3 colunas (quartas → semis → final); rótulo do confronto acima de cada slot */
+.theme-gauchao .chave {
+  min-height: 560px;
+}
+
+.gau-chave__slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.gau-chave__rotulo {
+  padding: 0 var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--comp-secondary);
+}
+
+@media (max-width: 900px) {
+  .theme-gauchao .chave {
+    min-width: 780px;
+    min-height: 560px;
+  }
+
+  .theme-gauchao .chave__col--final {
+    flex: 0 0 240px;
+    width: 240px;
+  }
 }

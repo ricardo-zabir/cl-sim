@@ -5,6 +5,7 @@ import logoChampionsLeague from "./assets/Logo_UEFA_Champions_League.png";
 import logoBrasileirao from "./assets/brasileirao-serie-a-2022.png";
 import logoClausura from "./assets/lpf-logo-wikimedia.png";
 import logoPremierLeague from "./assets/premier-league-logo.png";
+import logoGauchao from "./assets/gauchao-2025-logo.png";
 
 /**
  * Catálogo do hub (Home).
@@ -66,6 +67,15 @@ export const COMPETICOES = [
     meta: "Playoffs argentinos",
     regiao: "argentina",
     temporada: "2026",
+  },
+  {
+    id: "gauchao-2027",
+    to: "/gauchao-2027",
+    logo: logoGauchao,
+    title: "Gauchão 2027",
+    meta: "Do Gre-Nal ao Interior",
+    regiao: "brasil",
+    temporada: "2027",
   },
   {
     id: "champions-league",
