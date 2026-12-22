@@ -477,7 +477,7 @@ export const JOGOS_PL = [
   { id: "pl-r38-9", rodada: 38, casa: "Sunderland", fora: "Manchester City" },
 ];
 
-/** Placares oficiais (155 jogos; atualizado em 19/12/2026). */
+/** Placares oficiais (160 jogos; atualizado em 22/12/2026). */
 export const PLACARES_OFICIAIS_PL = {
   "pl-r1-0": { casa: 3, fora: 0 },
   "pl-r1-1": { casa: 2, fora: 0 },
@@ -634,6 +634,11 @@ export const PLACARES_OFICIAIS_PL = {
   "pl-r16-2": { casa: 3, fora: 0 },
   "pl-r16-3": { casa: 2, fora: 1 },
   "pl-r16-4": { casa: 2, fora: 1 },
+  "pl-r16-5": { casa: 4, fora: 0 },
+  "pl-r16-6": { casa: 2, fora: 1 },
+  "pl-r16-7": { casa: 2, fora: 2 },
+  "pl-r16-8": { casa: 3, fora: 2 },
+  "pl-r16-9": { casa: 0, fora: 2 },
 };
 export function placarPlEhOficial(id) {
   return Object.prototype.hasOwnProperty.call(PLACARES_OFICIAIS_PL, id);
