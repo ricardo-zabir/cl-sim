@@ -43,7 +43,7 @@ export default function PremierLeagueSimulator() {
   const [placares, setPlacares] = useState(() => ({
     ...PLACARES_OFICIAIS_PL,
   }));
-  const [rodada, setRodada] = useState(16);
+  const [rodada, setRodada] = useState(17);
   const [pixCopiado, setPixCopiado] = useState(false);
   const scrollYAoEditarRef = useRef(null);
 

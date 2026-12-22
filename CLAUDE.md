@@ -70,7 +70,7 @@ Referência: Champions liga + Brasileirão.
 
 **Premier League 26/27**
 
-- Módulo [`premierLeague2627.js`](src/premierLeague2627.js): 20 times, 380 jogos (`pl-r{r}-{i}`); 155 oficiais (R1–R15 + 5 jogos da R16, até 19/12); abre na rodada 16
+- Módulo [`premierLeague2627.js`](src/premierLeague2627.js): 20 times, 380 jogos (`pl-r{r}-{i}`); 160 oficiais (R1–R16, até 21/12); abre na rodada 17
 - Desempate: pts → SG → GP → confronto direto entre os empatados (pts, depois gols fora) → nome
 - Zonas: 1–4 UCL · 5 UEL · 6 UECL · 18–20 rebaixamento (nota: copas e vaga extra por coeficiente podem mudar)
 - Tema: ciano sobre roxo (`.theme-premier-league`)
