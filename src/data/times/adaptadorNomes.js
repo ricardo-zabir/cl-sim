@@ -23,6 +23,7 @@ export const COMPETICOES_ADAPTADOR = [
   "copa-do-mundo",
   "premier-league",
   "libertadores-2027",
+  "gauchao",
 ];
 
 /** @type {Record<string, Record<string, string>>} */
