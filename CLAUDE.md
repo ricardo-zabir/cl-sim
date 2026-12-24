@@ -27,7 +27,7 @@ UI em **português (Brasil)**. Projeto independente (footer com e-mail de feedba
 | `/paulistao-2027` | `Paulistao2027Simulator.js` | Tabela única (8 rodadas) + mata-mata jogo único + final ida/volta |
 | `/champions-league` | `ChampionsLeagueSimulator.js` | Fase de liga + playoffs + mata-mata |
 | `/premier-league` | `PremierLeagueSimulator.js` | Liga 38 rodadas |
-| `/europa-league` | `EuropaLeagueSimulator.js` | Existe; **não** está no hub Home |
+| `/europa-league` | `EuropaLeagueSimulator.js` | Fase de liga + playoffs + mata-mata |
 | `/copa-do-mundo-2026` | `WorldCup2026Simulator.js` | Existe; **não** está no hub Home |
 
 Home (`/`, [`src/pages/Home.js`](src/pages/Home.js)): introdução (hero com a marca SimFut + botão "Escolher competição") e seleção por **temporada** e **região**.  
@@ -81,6 +81,14 @@ Referência: Champions liga + Brasileirão.
 
 - Fase de liga 36 times / 8 rodadas; oficiais MD1–MD6; abre na MD7
 - Depois: playoffs + mata-mata ([`uclChaveamento.js`](src/uclChaveamento.js))
+
+**Europa League 26/27**
+
+- Fase de liga em [`uelLiga2627.js`](src/uelLiga2627.js): 36 times / 8 rodadas, 144 jogos (`uel-md{r}-{i}`); 108 oficiais (MD1–MD6); abre na MD7 (`rodadaPadraoUel`)
+- Desempate (art. 18 do regulamento): pts → SG → GP → gols fora → vitórias → vitórias fora; com a liga completa, também pts → SG → GP somados dos adversários → nome (cartões/coeficiente não modelados)
+- Zonas: 1–8 oitavas · 9–24 playoffs · 25–36 eliminados
+- Chave em [`uelChaveamento.js`](src/uelChaveamento.js) (`uel-po-N`, `uel-r16-N`, `uel-qf-N`, `uel-sf-N`, `uel-f-0`): um sorteio só para playoffs + oitavas; a volta é sempre do `sideB` (ramo do cabeça de chave), e quem o elimina herda a posição (art. 19.04). Agregado + pênaltis, sem gol fora; final única em Frankfurt (26/05/2027)
+- Tema: laranja sobre preto (`.theme-europa-league`); logo `src/assets/europa-league-logo.png`
 
 **Gauchão 2027**
 
@@ -150,7 +158,7 @@ Referência: Clausura 2026.
 
 Registro único de times + escudo por convenção (#17, Etapa 1).
 
-- **Registro**: [`src/data/times/`](src/data/times/index.js): `brasil.js`, `argentina.js`, `conmebol.js`, `uefa.js`, `selecoes.js` → `TIMES`, `getTime(id)`. 213 times (165 clubes + 48 seleções). Campos: `id`, `nome`, `curto`, `abrev?`, `pais` (FIFA), `tipo?: "selecao"`
+- **Registro**: [`src/data/times/`](src/data/times/index.js): `brasil.js`, `argentina.js`, `conmebol.js`, `uefa.js`, `selecoes.js` → `TIMES`, `getTime(id)`. 246 times (198 clubes + 48 seleções). Campos: `id`, `nome`, `curto`, `abrev?`, `pais` (FIFA), `tipo?: "selecao"`
 - **Id estável**: slug minúsculo com hífens; homônimos com sufixo de cidade/país em todos os casos (`independiente-avellaneda`, `nacional-uru`, `river-plate-arg`, `universidad-catolica-chi`); `barcelona` = FC Barcelona, `barcelona-sc` = equatoriano; seleções = slug em português (`holanda`, `rd-congo`)
 - **Arquivo**: `public/escudos/{id}.webp`, WebP 128×128 quadrado, fundo transparente. Sem `import`: URL via `escudoSrc(id)` ([`src/data/times/escudo.js`](src/data/times/escudo.js)); arquivo ausente → placeholder no `<Escudo>`
 - **Script**: `npm run escudos -- --check` (ids sem escudo / arquivos sem id; `--strict` sai com 1) · `npm run escudos -- <imagem> <id> [--sobrescrever]` converte (precisa de `sips` + `cwebp`)

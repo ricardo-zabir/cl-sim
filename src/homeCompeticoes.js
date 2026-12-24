@@ -2,6 +2,7 @@ import logoLibertadores from "./assets/copa-libertadores-logo.png";
 import logoSulAmericana from "./assets/copa-sul-americana-logo.png";
 import logoCopaBrasil from "./assets/CopaDoBrasil.png";
 import logoChampionsLeague from "./assets/Logo_UEFA_Champions_League.png";
+import logoEuropaLeague from "./assets/europa-league-logo.png";
 import logoBrasileirao from "./assets/brasileirao-serie-a-2022.png";
 import logoClausura from "./assets/lpf-logo-wikimedia.png";
 import logoPremierLeague from "./assets/premier-league-logo.png";
@@ -93,6 +94,15 @@ export const COMPETICOES = [
     logo: logoChampionsLeague,
     title: "Champions League 26/27",
     meta: "The Beautiful Game",
+    regiao: "europa",
+    temporada: "26/27",
+  },
+  {
+    id: "europa-league",
+    to: "/europa-league",
+    logo: logoEuropaLeague,
+    title: "Europa League 26/27",
+    meta: "Rumo a Frankfurt",
     regiao: "europa",
     temporada: "26/27",
   },

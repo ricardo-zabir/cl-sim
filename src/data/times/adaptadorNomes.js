@@ -37,6 +37,9 @@ const OVERRIDES = {
     Mineiro: "atletico-mg",
     "RB Bragantino": "red-bull-bragantino",
   },
+  "europa-league": {
+    Juventus: "juventus-ita",
+  },
   paulistao: {
     // Homônimos de clubes de outras competições (Juventus ITA, Guaraní PAR).
     Juventus: "juventus-sp",
