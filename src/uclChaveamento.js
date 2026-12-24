@@ -14,7 +14,7 @@ function timeDe(row, pos) {
   };
 }
 
-/** Mantém a posição da fase de liga (manda na volta quem terminou à frente). */
+/** Copia o time com a campanha da fase de liga (`pos` é informativo: não define mando). */
 function keepTeam(t) {
   if (!t) return null;
   return {
@@ -29,24 +29,23 @@ function keepTeam(t) {
 }
 
 /**
- * Ida/volta: pior classificado da liga manda na ida (linha de cima);
- * melhor (pos menor) manda na volta (linha de baixo). Final é jogo único.
+ * Ida na casa do ramo de cima (`sideA`), volta na casa do ramo de baixo (`sideB`).
+ *
+ * O ramo de baixo é sempre o do cabeça de chave: 9–16 nos playoffs, 1–8 nas oitavas,
+ * 1–4 nas quartas e 1–2 nas semis. Quem elimina um cabeça de chave herda a posição
+ * dele (Regulamento UCL 2026/27, art. 19.04), então o mando vem do ramo, nunca da
+ * colocação na liga.
  */
 export function confrontoDuplo({ sideA, sideB, id }) {
   const A = keepTeam(sideA);
   const B = keepTeam(sideB);
-  const posA = A.pos ?? Number.POSITIVE_INFINITY;
-  const posB = B.pos ?? Number.POSITIVE_INFINITY;
-  const aMelhor = posA <= posB;
-  const melhor = aMelhor ? A : B;
-  const pior = aMelhor ? B : A;
   return {
     id,
     tipo: "duas",
-    sideA: pior,
-    sideB: melhor,
-    ida: { mandante: pior, visitante: melhor },
-    volta: { mandante: melhor, visitante: pior },
+    sideA: A,
+    sideB: B,
+    ida: { mandante: A, visitante: B },
+    volta: { mandante: B, visitante: A },
   };
 }
 

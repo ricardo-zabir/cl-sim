@@ -80,7 +80,7 @@ Referência: Champions liga + Brasileirão.
 **Champions 26/27**
 
 - Fase de liga 36 times / 8 rodadas; oficiais MD1–MD6; abre na MD7
-- Depois: playoffs + mata-mata ([`uclChaveamento.js`](src/uclChaveamento.js))
+- Depois: playoffs + mata-mata ([`uclChaveamento.js`](src/uclChaveamento.js)): a volta é sempre do `sideB` (ramo do cabeça de chave), e quem o elimina herda a posição (art. 19.04)
 
 **Europa League 26/27**
 
