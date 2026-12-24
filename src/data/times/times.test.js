@@ -7,7 +7,7 @@ import { TIMES_BRA } from "../../brasileiraoSerieA2026";
 import { TIMES_UCL_LIGA } from "../../uclLiga2627";
 import { TIMES_PL } from "../../premierLeague2627";
 import { CONFRONTOS_QUARTAS_UCL } from "../../championsLeagueQuartas";
-import { CONFRONTOS_SEMIFINAIS_UEL } from "../../europaLeagueSemifinais";
+import { TIMES_UEL_LIGA } from "../../uelLiga2627";
 import { CONFRONTOS_OITAVAS_SULA } from "../../sulaChaveamento";
 import { CONFRONTOS_OITAVAS_COPA } from "../../copaBrasilChaveamento";
 import { CONFRONTOS_QUINTA_FASE } from "../../copaBrasilQuintaFase";
@@ -41,7 +41,7 @@ const NOMES_POR_COMPETICAO = {
   brasileirao: TIMES_BRA,
   clausura: [...Object.keys(CAMPANHA_CLAUSURA), ...nomesDosPares(CONFRONTOS_OITAVAS_CLAUSURA)],
   "champions-league": [...TIMES_UCL_LIGA, ...nomesDosPares(CONFRONTOS_QUARTAS_UCL)],
-  "europa-league": nomesDosPares(CONFRONTOS_SEMIFINAIS_UEL),
+  "europa-league": TIMES_UEL_LIGA,
   "copa-do-mundo": Object.values(gruposWC2026).flat(),
   "premier-league": TIMES_PL,
   "libertadores-2027": [
@@ -104,6 +104,7 @@ describe("adaptador nome → id", () => {
     expect(idPorNome("gauchao", "Brasil-Pel")).toBe("brasil-de-pelotas");
     expect(idPorNome("paulistao", "Botafogo-SP")).toBe("botafogo-sp");
     expect(idPorNome("paulistao", "Juventus")).toBe("juventus-sp");
+    expect(idPorNome("europa-league", "Juventus")).toBe("juventus-ita");
     expect(idPorNome("copa-do-mundo", "Brasil")).toBe("brasil");
   });
 

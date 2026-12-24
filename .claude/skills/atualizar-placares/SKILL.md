@@ -13,6 +13,7 @@ Placares oficiais são JS estático: entram num mapa `PLACARES_OFICIAIS_*`, vira
 |---|---|---|---|
 | Brasileirão 2026 | `src/brasileiraoSerieA2026.js` | `PLACARES_OFICIAIS_BRA` / `placarBraEhOficial` | `bra-r{rodada}-{i}` (ver `JOGOS_BRA`) |
 | Champions 26/27 — liga | `src/uclLiga2627.js` | `PLACARES_OFICIAIS_UCL_LIGA` / `placarUclLigaEhOficial` | `ucl-md{rodada}-{i}` (ver `JOGOS_UCL_LIGA`) |
+| Europa League 26/27 — liga | `src/uelLiga2627.js` | `PLACARES_OFICIAIS_UEL_LIGA` / `placarUelLigaEhOficial` | `uel-md{rodada}-{i}` (ver `JOGOS_UEL_LIGA`); mata-mata ainda sem oficiais |
 | Premier League 26/27 | `src/premierLeague2627.js` | `PLACARES_OFICIAIS_PL` / `placarPlEhOficial` | `pl-r{rodada}-{i}` (ver `JOGOS_PL`) |
 | Libertadores — grupos | `src/libertaOficialGrupos.js` | `PLACARES_OFICIAIS_GRUPOS` / `placarGrupoEhOficial` | `{grupo}-{0..11}` (ordem de `gerarJogos` na página) |
 | Libertadores — KO | `src/libertaOficialPlacares.js` | `PLACARES_OFICIAIS_LIBERTA_KO` | `r16-N` / `qf-N` / `sf-N` / `f-0` |
@@ -23,7 +24,7 @@ Placares oficiais são JS estático: entram num mapa `PLACARES_OFICIAIS_*`, vira
 | Gauchão 2027 | `src/gauchao2027.js` | `PLACARES_OFICIAIS_GAU` / `placarGauEhOficial` | Classificatória `gau-r{rodada}-{i}` `{ casa, fora }` (ver `JOGOS_GAU`); quartas `gau-qf-N` `{ a, b }` (a = mandante = 1º/2º do grupo) + `-pen`; semis `gau-sf-N`, final `gau-f-0`, Farroupilha `gau-tf-sf-N` / `gau-tf-f-0` com `-ida`/`-volta` `{ casa, fora }` + `-pen` `{ a, b }` (confira `ida.mandante` em `montarChaveGau`: volta na casa da melhor campanha); Quadrangular `gau-q-r{rodada}-{0,1}` (slots em `JOGOS_QUADRANGULAR_GAU`) |
 | Paulistão 2027 | `src/paulistao2027.js` | `PLACARES_OFICIAIS_PAU` / `placarPauEhOficial` | Primeira fase `pau-r{rodada}-{i}` `{ casa, fora }` (ver `TABELA_BASICA`/`JOGOS_PAU`, ordem da Tabela Básica FPF); quartas `pau-qf-N` e semis `pau-sf-N` `{ a, b }` (a = mandante = melhor colocado/campanha; confira `sideA` em `montarChavePau`) + `-pen`; final `pau-f-0-ida`/`-volta` `{ casa, fora }` + `pau-f-0-pen` `{ a, b }` (volta na casa da melhor campanha; confira `f.ida.mandante`) |
 
-Se a competição não estiver aqui (ex.: Europa League, Copa do Mundo), leia o módulo de dados e a página antes de assumir o formato, e atualize esta tabela.
+Se a competição não estiver aqui (ex.: Copa do Mundo), leia o módulo de dados e a página antes de assumir o formato, e atualize esta tabela.
 
 ## 2. Buscar os resultados
 
