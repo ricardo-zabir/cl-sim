@@ -705,6 +705,23 @@
   transform: translateX(-50%) translateY(0);
 }
 
+/* No mobile a dica se ancora na barra de abas (não na aba): centrada na aba,
+   passava da borda da tela e, mesmo invisível, criava rolagem horizontal. */
+@media (max-width: 640px) {
+  .phase-tabs {
+    position: relative;
+  }
+
+  .phase-tabs__tip {
+    position: static;
+  }
+
+  .phase-tabs__tip--locked::after {
+    box-sizing: border-box;
+    max-width: min(16.5rem, 100%);
+  }
+}
+
 .phase-tabs__btn--active,
 .phase-tabs__btn--active:hover:not(:disabled) {
   color: var(--comp-on-primary);
