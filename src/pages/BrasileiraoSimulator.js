@@ -187,7 +187,7 @@ export default function BrasileiraoSimulator() {
           <div className="ucl-liga__standings-head">
             <h2 className="ucl-liga__panel-title">Classificação</h2>
           </div>
-          <div className="ucl-liga__tables">
+          <div className="ucl-liga__tables ucl-liga__tables--continua">
             <div className="ucl-liga__table-col">{renderTabela(tabelaEsq, 0)}</div>
             <div className="ucl-liga__table-col">{renderTabela(tabelaDir, 10)}</div>
           </div>

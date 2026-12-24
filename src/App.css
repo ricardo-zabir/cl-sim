@@ -2764,6 +2764,37 @@
     border-left: none;
     border-top: 1px solid var(--border);
   }
+
+  /* Classificação dividida em duas metades: empilhada, vira uma tabela só
+     (mesmas larguras de coluna, um cabeçalho). Grupos do Gauchão não usam. */
+  .ucl-liga__tables--continua {
+    position: relative;
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ucl-liga__tables--continua .ucl-liga__table-col,
+  .ucl-liga__tables--continua .ucl-liga-table {
+    display: contents;
+  }
+
+  /* 2º cabeçalho: só para leitores de tela */
+  .ucl-liga__tables--continua .ucl-liga__table-col + .ucl-liga__table-col thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* a última linha da 1ª metade é linha do meio: mantém o divisor */
+  .ucl-liga__tables--continua .ucl-liga__table-col:first-child tbody tr:last-child td {
+    border-bottom: 1px solid var(--border);
+  }
 }
 
 /* Zonas da tabela (ligas): padrão comum — faixa fina na posição + número na cor da zona */
