@@ -24,6 +24,7 @@ export const COMPETICOES_ADAPTADOR = [
   "premier-league",
   "libertadores-2027",
   "gauchao",
+  "paulistao",
 ];
 
 /** @type {Record<string, Record<string, string>>} */
@@ -35,6 +36,11 @@ const OVERRIDES = {
   "sul-americana": {
     Mineiro: "atletico-mg",
     "RB Bragantino": "red-bull-bragantino",
+  },
+  paulistao: {
+    // Homônimos de clubes de outras competições (Juventus ITA, Guaraní PAR).
+    Juventus: "juventus-sp",
+    Guarani: "guarani-sp",
   },
 };
 

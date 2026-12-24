@@ -16,6 +16,7 @@ import { OITAVAS_OFICIAIS_2026 } from "../../libertaOficialOitavas";
 import { gruposWC2026 } from "../../wc2026Grupos";
 import { nomesLiberta2027, POTES_2027, slotFase3 } from "../../liberta2027";
 import { TIMES_GAU } from "../../gauchao2027";
+import { TIMES_PAU } from "../../paulistao2027";
 
 const SRC = path.resolve(__dirname, "../..");
 const PASTA_ESCUDOS = path.resolve(SRC, "../public/escudos");
@@ -48,6 +49,7 @@ const NOMES_POR_COMPETICAO = {
     ...POTES_2027.flat().filter((nome) => !slotFase3(nome)),
   ],
   gauchao: TIMES_GAU,
+  paulistao: TIMES_PAU,
 };
 
 describe("registro de times", () => {
@@ -100,6 +102,8 @@ describe("adaptador nome → id", () => {
     expect(idPorNome("champions-league", "Atl. Madrid")).toBe("atletico-madrid");
     expect(idPorNome("champions-league", "Atlético de Madrid")).toBe("atletico-madrid");
     expect(idPorNome("gauchao", "Brasil-Pel")).toBe("brasil-de-pelotas");
+    expect(idPorNome("paulistao", "Botafogo-SP")).toBe("botafogo-sp");
+    expect(idPorNome("paulistao", "Juventus")).toBe("juventus-sp");
     expect(idPorNome("copa-do-mundo", "Brasil")).toBe("brasil");
   });
 

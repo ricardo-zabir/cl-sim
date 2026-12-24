@@ -16,7 +16,7 @@ Transforma um pedido curto numa issue bem formada em `ricardo-zabir/cl-sim`.
 - **Nova competição** (label `nova-competicao`): adicionar campeonato/torneio que o app ainda não tem.
 - **Feature** (label `feature`): o resto.
 
-Área (feature/fix): Interface, Dados ou Ambos. Competição: uma ou mais de Geral / Home, Brasileirão, Libertadores, Libertadores 2027, Sul-Americana, Copa do Brasil, Clausura, Gauchão 2027, Champions League, Premier League, Europa League, Copa do Mundo 2026, Nova competição.
+Área (feature/fix): Interface, Dados ou Ambos. Competição: uma ou mais de Geral / Home, Brasileirão, Libertadores, Libertadores 2027, Sul-Americana, Copa do Brasil, Clausura, Gauchão 2027, Paulistão 2027, Champions League, Premier League, Europa League, Copa do Mundo 2026, Nova competição.
 
 ## 2. Contexto rápido
 

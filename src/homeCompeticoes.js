@@ -6,6 +6,7 @@ import logoBrasileirao from "./assets/brasileirao-serie-a-2022.png";
 import logoClausura from "./assets/lpf-logo-wikimedia.png";
 import logoPremierLeague from "./assets/premier-league-logo.png";
 import logoGauchao from "./assets/gauchao-2025-logo.png";
+import logoPaulistao from "./assets/paulistao-2027-logo.png";
 
 /**
  * Catálogo do hub (Home).
@@ -74,6 +75,15 @@ export const COMPETICOES = [
     logo: logoGauchao,
     title: "Gauchão 2027",
     meta: "Do Gre-Nal ao Interior",
+    regiao: "brasil",
+    temporada: "2027",
+  },
+  {
+    id: "paulistao-2027",
+    to: "/paulistao-2027",
+    logo: logoPaulistao,
+    title: "Paulistão 2027",
+    meta: "Derby, Majestoso e Choque-Rei",
     regiao: "brasil",
     temporada: "2027",
   },
