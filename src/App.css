@@ -123,6 +123,13 @@
   --comp-on-primary: #ffffff;
 }
 
+/* Paulistão 2027 — vermelho + azul-marinho (cores do logo oficial) */
+.theme-paulistao {
+  --comp-primary: #d71920;
+  --comp-secondary: #1a1f7a;
+  --comp-on-primary: #ffffff;
+}
+
 /* Copa do Mundo 2026 */
 .theme-world-cup-2026 {
   --comp-primary: #1d6fe0;
@@ -3339,6 +3346,29 @@ button.sorteio__bolinha:focus-visible,
   }
 
   .theme-gauchao .chave__col--final {
+    flex: 0 0 240px;
+    width: 240px;
+  }
+}
+
+/* ——— Paulistão 2027 ——— */
+/* reaproveita .gau-rodada / .gau-tables--uma / .gau-chave__* (mesmo arquétipo) */
+/* logo horizontal (~2:1): caixa mais larga no cabeçalho */
+.theme-paulistao .app-header__logo {
+  width: 84px;
+}
+
+.theme-paulistao .chave {
+  min-height: 560px;
+}
+
+@media (max-width: 900px) {
+  .theme-paulistao .chave {
+    min-width: 780px;
+    min-height: 560px;
+  }
+
+  .theme-paulistao .chave__col--final {
     flex: 0 0 240px;
     width: 240px;
   }
