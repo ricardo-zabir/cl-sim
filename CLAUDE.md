@@ -28,6 +28,7 @@ UI em **português (Brasil)**. Projeto independente (footer com e-mail de feedba
 | `/champions-league` | `ChampionsLeagueSimulator.js` | Fase de liga + playoffs + mata-mata |
 | `/premier-league` | `PremierLeagueSimulator.js` | Liga 38 rodadas |
 | `/europa-league` | `EuropaLeagueSimulator.js` | Fase de liga + playoffs + mata-mata |
+| `/copa-do-mundo-feminina-2027` | `CopaFeminina2027Simulator.js` | Repescagem + grupos + mata-mata jogo único (com 3º lugar) |
 | `/copa-do-mundo-2026` | `WorldCup2026Simulator.js` | Existe; **não** está no hub Home |
 
 Home (`/`, [`src/pages/Home.js`](src/pages/Home.js)): introdução (hero com a marca SimFut + botão "Escolher competição") e seleção por **temporada** e **região**.  
@@ -107,6 +108,14 @@ Referência: Champions liga + Brasileirão.
 - Quartas jogo único 1º×8º, 2º×7º, 3º×6º, 4º×5º (casa do melhor colocado) `pau-qf-N`; semis jogo único **re-emparelhadas por campanha acumulada** (1ª×4ª, 2ª×3ª; empate nos pênaltis vale 1 pt) `pau-sf-N`; empate → pênaltis. Final `pau-f-0` **sempre ida/volta** (o REC deixa em aberto jogo único ou ida/volta; decisão do mantenedor), volta na casa da melhor campanha, agregado + pênaltis, sem gol fora (`montarChavePau`)
 - Tema: vermelho `#d71920` + azul-marinho `#1a1f7a` (cores do logo) (`.theme-paulistao`); logo provisória `src/assets/paulistao-2027-logo.png` (Paulistão Sil, Wikipédia)
 
+**Copa do Mundo Feminina 2027**
+
+- Módulo [`copaFeminina2027.js`](src/copaFeminina2027.js) (Regulamento da FIFA + Match Schedule de 11/12/2026): 32 seleções, 8 grupos de 4, 48 jogos `wcf27-{G}-{0..5}` `{ casa, fora }` com data/hora/sede; oficiais em `PLACARES_OFICIAIS_WCF27` (vazio: abertura em 24/06/2027). Mando pela FIFA, não pela ESPN (que inverte 25 jogos)
+- **Repescagem** (até 06/03/2027): 3 vagas (`REPESCAGEM_WCF27`: A4, D4, E2) com vencedora escolhida pelo usuário; vaga aberta bloqueia só os 3 jogos dela. Depois → preencher `VENCEDORAS_OFICIAIS_REPESCAGEM_WCF27` e reconferir horários/sedes
+- Desempate (art. 13): pts → confronto direto (pts, SG, GP; reaplicado entre as que seguem empatadas) → SG geral → GP geral → ranking da FIFA (`RANKING_FIFA_WCF27`, **atualizar antes da Copa**) → nome (cartões não modelados)
+- 1ª e 2ª → oitavas; mata-mata em jogo único `{ a, b }` (com prorrogação) + `-pen`: `wcf27-r16-N`/`-qf-N`/`-sf-N`/`-3p-0`/`-f-0` (`montarChaveWcf27`, índices na ordem visual da chave). Abre com as 3 vagas e os 48 jogos definidos; só zera se mudar a lista ou a posição das 16 classificadas (`deveZerarChaveWcf27`)
+- Tema: verde `#3ddc84` + azul `#0b4f8a` (`.theme-copa-feminina-2027`); logo: emblema oficial sem o texto, `src/assets/copa-feminina-2027-logo.png` (Wikipédia, marca da FIFA)
+
 ### Mata-mata ida/volta
 
 Referência: Sul-Americana / Copa do Brasil / Libertadores KO.
@@ -158,11 +167,11 @@ Referência: Clausura 2026.
 
 Registro único de times + escudo por convenção (#17, Etapa 1).
 
-- **Registro**: [`src/data/times/`](src/data/times/index.js): `brasil.js`, `argentina.js`, `conmebol.js`, `uefa.js`, `selecoes.js` → `TIMES`, `getTime(id)`. 246 times (198 clubes + 48 seleções). Campos: `id`, `nome`, `curto`, `abrev?`, `pais` (FIFA), `tipo?: "selecao"`
+- **Registro**: [`src/data/times/`](src/data/times/index.js): `brasil.js`, `argentina.js`, `conmebol.js`, `uefa.js`, `selecoes.js` → `TIMES`, `getTime(id)`. 258 times (198 clubes + 60 seleções). Campos: `id`, `nome`, `curto`, `abrev?`, `pais` (FIFA), `tipo?: "selecao"`
 - **Id estável**: slug minúsculo com hífens; homônimos com sufixo de cidade/país em todos os casos (`independiente-avellaneda`, `nacional-uru`, `river-plate-arg`, `universidad-catolica-chi`); `barcelona` = FC Barcelona, `barcelona-sc` = equatoriano; seleções = slug em português (`holanda`, `rd-congo`)
 - **Arquivo**: `public/escudos/{id}.webp`, WebP 128×128 quadrado, fundo transparente. Sem `import`: URL via `escudoSrc(id)` ([`src/data/times/escudo.js`](src/data/times/escudo.js)); arquivo ausente → placeholder no `<Escudo>`
 - **Script**: `npm run escudos -- --check` (ids sem escudo / arquivos sem id; `--strict` sai com 1) · `npm run escudos -- <imagem> <id> [--sobrescrever]` converte (precisa de `sips` + `cwebp`)
-- **Adaptador temporário** (até a Etapa 4): os dados ainda usam nomes; [`adaptadorNomes.js`](src/data/times/adaptadorNomes.js) → `idPorNome(competicao, nome)`, com overrides por competição ("Barcelona" na Liberta = `barcelona-sc`; na Champions = `barcelona`). Chaves: `libertadores`, `libertadores-2027`, `gauchao`, `sul-americana`, `copa-do-brasil`, `brasileirao`, `clausura`, `champions-league`, `premier-league`, `europa-league`, `copa-do-mundo`, `paulistao`
+- **Adaptador temporário** (até a Etapa 4): os dados ainda usam nomes; [`adaptadorNomes.js`](src/data/times/adaptadorNomes.js) → `idPorNome(competicao, nome)`, com overrides por competição ("Barcelona" na Liberta = `barcelona-sc`; na Champions = `barcelona`). Chaves: `libertadores`, `libertadores-2027`, `gauchao`, `sul-americana`, `copa-do-brasil`, `brasileirao`, `clausura`, `champions-league`, `premier-league`, `europa-league`, `copa-do-mundo`, `paulistao`, `copa-do-mundo-feminina`
 - **Teste**: `src/data/times/times.test.js` garante ids únicos, que todo nome de toda competição resolve para um id e que todo id tem arquivo
 - Nesta mesma branch as páginas migram para `<Escudo id=… />`; depois disso saem os helpers `escudos*.js` (`escudosPorNome`, `escudoCopaPorNome`, …) e os originais de escudo em `src/assets/`. Logos de competição seguem em `src/assets/` importados em `homeCompeticoes.js` (até a Etapa 3)
 - Time novo / escudo novo: skill `escudos-clubes`. Cuidado com homônimos (ex.: "Independiente" ≠ Independiente del Valle / Medellín)
