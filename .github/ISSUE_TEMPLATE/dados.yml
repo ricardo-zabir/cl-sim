@@ -32,6 +32,7 @@ body:
         - Premier League
         - Europa League
         - Copa do Mundo 2026
+        - Copa do Mundo Feminina 2027
     validations:
       required: true
   - type: textarea

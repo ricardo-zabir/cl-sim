@@ -8,6 +8,7 @@ import logoClausura from "./assets/lpf-logo-wikimedia.png";
 import logoPremierLeague from "./assets/premier-league-logo.png";
 import logoGauchao from "./assets/gauchao-2025-logo.png";
 import logoPaulistao from "./assets/paulistao-2027-logo.png";
+import logoCopaFeminina from "./assets/copa-feminina-2027-logo.png";
 
 /**
  * Catálogo do hub (Home).
@@ -16,6 +17,15 @@ import logoPaulistao from "./assets/paulistao-2027-logo.png";
  * - sem `to` ⇒ card "em breve"
  */
 export const COMPETICOES = [
+  {
+    id: "copa-feminina-2027",
+    to: "/copa-do-mundo-feminina-2027",
+    logo: logoCopaFeminina,
+    title: "Copa do Mundo Feminina 2027",
+    meta: "A Copa é no Brasil",
+    regiao: "mundo",
+    temporada: "2027",
+  },
   {
     id: "libertadores",
     to: "/copa-libertadores",

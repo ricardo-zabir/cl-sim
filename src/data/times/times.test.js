@@ -17,6 +17,7 @@ import { gruposWC2026 } from "../../wc2026Grupos";
 import { nomesLiberta2027, POTES_2027, slotFase3 } from "../../liberta2027";
 import { TIMES_GAU } from "../../gauchao2027";
 import { TIMES_PAU } from "../../paulistao2027";
+import { SELECOES_WCF27 } from "../../copaFeminina2027";
 
 const SRC = path.resolve(__dirname, "../..");
 const PASTA_ESCUDOS = path.resolve(SRC, "../public/escudos");
@@ -50,6 +51,7 @@ const NOMES_POR_COMPETICAO = {
   ],
   gauchao: TIMES_GAU,
   paulistao: TIMES_PAU,
+  "copa-do-mundo-feminina": SELECOES_WCF27,
 };
 
 describe("registro de times", () => {
